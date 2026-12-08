@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import ShareButtons from '../../components/ShareButtons.astro';
+import { faq, legal, medias, debates, transparency, getContent } from '../../data/content';
+import { useTranslations, formatDate } from '../../i18n/utils';
+import type { Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang; page: 'faq' | 'legal' | 'transparence' | 'medias' | 'debats' }
+const { lang, page } = Astro.props;
+const t = useTranslations(lang);
+const config = {
+  faq: { title: t('nav.faq'), path: 'faq' },
+  legal: { title: getContent(legal, lang).title, path: 'legal' },
+  transparence: { title: getContent(transparency, lang).title, path: 'transparence' },
+  medias: { title: getContent(medias, lang).title, path: 'medias' },
+  debats: { title: getContent(debates, lang).title, path: 'debats' },
+}[page];
+const f = getContent(faq, lang);
+const l = getContent(legal, lang);
+const tr = getContent(transparency, lang);
+const m = getContent(medias, lang);
+const d = getContent(debates, lang);
+---
+<Base lang={lang} title={config.title} description={config.title} path={config.path}>
+  <div class="page-head wrap">
+    <h1>{config.title}</h1>
+    {page === 'medias' && <p>{m.intro}</p>}
+    {page === 'debats' && <p>{d.intro}</p>}
+    {page === 'transparence' && <p>{tr.intro}</p>}
+  </div>
+  <section class="section">
+    <div class="wrap">
+      {page === 'faq' && (
+        <div class="stack">
+          {f.map((item) => (
+            <details class="card">
+              <summary style="cursor: pointer; font-weight: 700;">{item.q}</summary>
+              <p style="margin-top: 0.6rem">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      )}
+
+      {page === 'legal' && (
+        <div class="prose">
+          {l.sections.map((s) => (
+            <>
+              <h2>{s.heading}</h2>
+              <p>{s.body}</p>
+            </>
+          ))}
+        </div>
+      )}
+
+      {page === 'transparence' && (
+        <table class="table">
+          <tbody>
+            {tr.rows.map((row) => (
+              <tr><th scope="row">{row.label}</th><td>{row.value}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+
+      {page === 'medias' && (
+        <div class="stack">
+          {m.items.map((item) => (
+            <article class="item">
+              <span class="kicker">{item.kind}</span>
+              <div><h3><a href={item.url}>{item.title}</a></h3></div>
+            </article>
+          ))}
+        </div>
+      )}
+
+      {page === 'debats' && (
+        <div class="stack">
+          {d.items.map((item) => (
+            <article class="item">
+              <time datetime={item.date}>{formatDate(item.date, lang, true)}</time>
+              <div><h3><a href={item.url} rel="noopener noreferrer">{item.title}</a></h3></div>
+            </article>
+          ))}
+        </div>
+      )}
+
+      <div style="margin-top: 2rem">
+        <ShareButtons lang={lang} url={Astro.url.href} title={config.title} />
+      </div>
+    </div>
+  </section>
+</Base>

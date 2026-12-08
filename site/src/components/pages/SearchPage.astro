@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import Search from 'astro-pagefind/components/Search.astro';
+import { useTranslations } from '../../i18n/utils';
+import type { Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<Base lang={lang} title={t('search.title')} description={t('label.search')} path="recherche" noindex>
+  <div class="page-head wrap">
+    <h1>{t('search.title')}</h1>
+    <p>{t('label.search')}</p>
+  </div>
+  <section class="section">
+    <div class="wrap">
+      <Search className="pagefind-ui" searchboxOptions={{ placeholder: t('search.placeholder') }} />
+    </div>
+  </section>
+</Base>

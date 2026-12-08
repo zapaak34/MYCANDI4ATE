@@ -1,0 +1,19 @@
+---
+import { useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; url: string; title: string; compact?: boolean }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const share = encodeURIComponent(`${Astro.props.title} ${Astro.props.url}`);
+const links = [
+  { label: 'WhatsApp', href: `https://wa.me/?text=${share}` },
+  { label: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(Astro.props.url)}` },
+  { label: 'X', href: `https://x.com/intent/tweet?text=${share}` },
+  { label: 'Telegram', href: `https://t.me/share/url?url=${encodeURIComponent(Astro.props.url)}&text=${encodeURIComponent(Astro.props.title)}` },
+];
+---
+<div class="share" aria-label={t('label.share')}>
+  <span class="share-label">{t('label.share')}</span>
+  {links.map((l) => <a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>)}
+</div>

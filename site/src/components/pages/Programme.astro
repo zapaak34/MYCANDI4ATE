@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import ShareButtons from '../../components/ShareButtons.astro';
+import { programme, site, getContent } from '../../data/content';
+import { loadProgrammes } from '../../lib/content-source';
+import { useTranslations } from '../../i18n/utils';
+import type { Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const local = getContent(programme, lang);
+const cms = await loadProgrammes(lang);
+const p = cms ?? local;
+---
+<Base lang={lang} title={t('programme.title')} description={p.intro} path="programme">
+  <div class="page-head wrap">
+    <h1>{t('programme.title')}</h1>
+    <p>{p.intro}</p>
+    <div style="margin-top: 1.25rem">
+      <a class="btn btn-primary" href={site.programPdf} download>{t('label.download')}</a>
+    </div>
+  </div>
+  <section class="section">
+    <div class="wrap">
+      <div class="grid">
+        {p.themes.map((theme) => (
+          <article class="card" id={theme.id}>
+            <span class="icon" aria-hidden="true">{theme.icon}</span>
+            <h3>{theme.title}</h3>
+            <ul>
+              {theme.points.map((point) => <li>{point}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+      <div style="margin-top: 2rem">
+        <ShareButtons lang={lang} url={Astro.url.href} title={t('programme.title')} />
+      </div>
+    </div>
+  </section>
+</Base>

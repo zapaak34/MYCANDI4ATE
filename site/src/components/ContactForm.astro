@@ -1,0 +1,40 @@
+---
+import { useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<form data-form="contact" data-msg-ok={t('form.success')} data-msg-err={t('form.error')} data-msg-invalid={t('form.error')} data-consent-text={t('form.consent')} novalidate>
+  <div class="field">
+    <label for="ct-name">{t('form.name')} <span class="req" aria-hidden="true">*</span></label>
+    <input id="ct-name" name="name" type="text" autocomplete="name" required maxlength="120" />
+  </div>
+  <div class="field">
+    <label for="ct-email">{t('form.email')} <span class="req" aria-hidden="true">*</span></label>
+    <input id="ct-email" name="email" type="email" autocomplete="email" required maxlength="254" />
+  </div>
+  <div class="field">
+    <label for="ct-phone">{t('form.phone')}</label>
+    <input id="ct-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" />
+  </div>
+  <div class="field">
+    <label for="ct-commune">{t('form.commune')}</label>
+    <input id="ct-commune" name="commune" type="text" autocomplete="address-level2" maxlength="120" />
+  </div>
+  <div class="field">
+    <label for="ct-message">{t('form.message')} <span class="req" aria-hidden="true">*</span></label>
+    <textarea id="ct-message" name="message" required maxlength="5000"></textarea>
+  </div>
+  <label class="check">
+    <input type="checkbox" name="consent" required />
+    <span>{t('form.consent')} <span class="req" aria-hidden="true">*</span></span>
+  </label>
+  <div class="hp" aria-hidden="true">
+    <label for="ct-website">Website</label>
+    <input id="ct-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <button class="btn btn-primary" type="submit">{t('form.submit.contact')}</button>
+  <p class="form-status" data-status role="status" aria-live="polite"></p>
+</form>

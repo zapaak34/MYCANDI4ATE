@@ -1,0 +1,6 @@
+---
+import { bindForm } from '../scripts/forms';
+---
+<script>
+  document.querySelectorAll('form[data-form]').forEach((form) => bindForm(form as HTMLFormElement));
+</script>

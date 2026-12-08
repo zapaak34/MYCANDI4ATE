@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import NewsletterForm from '../../components/NewsletterForm.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import ReportForm from '../../components/ReportForm.astro';
+import FormsScript from '../../components/FormsScript.astro';
+import { useTranslations } from '../../i18n/utils';
+import type { Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang; page: 'newsletter' | 'contact' | 'signalement' }
+const { lang, page } = Astro.props;
+const t = useTranslations(lang);
+const meta = {
+  newsletter: { title: t('newsletter.title'), lead: t('newsletter.lead'), path: 'newsletter' },
+  contact: { title: t('contact.title'), lead: t('contact.lead'), path: 'contact' },
+  signalement: { title: t('report.title'), lead: t('report.lead'), path: 'signalement' },
+}[page];
+---
+<Base lang={lang} title={meta.title} description={meta.lead} path={meta.path}>
+  <div class="page-head wrap">
+    <h1>{meta.title}</h1>
+    <p>{meta.lead}</p>
+  </div>
+  <section class="section">
+    <div class="wrap">
+      {page === 'newsletter' && <NewsletterForm lang={lang} />}
+      {page === 'contact' && <ContactForm lang={lang} />}
+      {page === 'signalement' && <ReportForm lang={lang} />}
+      <p style="margin-top: 1.5rem; color: var(--text-muted); font-size: 0.88rem; max-width: 60ch;">
+        {lang === 'fr'
+          ? 'Vos données servent uniquement à la relation de campagne. Consentement obligatoire, désinscription à tout moment.'
+          : 'Your data is used only for campaign communications. Consent required, unsubscribe at any time.'}
+      </p>
+    </div>
+  </section>
+  <FormsScript />
+</Base>

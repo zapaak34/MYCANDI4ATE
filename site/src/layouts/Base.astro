@@ -1,0 +1,74 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { localizePath } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+import { site } from '../data/content';
+import '../styles/global.css';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  path: string;
+  image?: string;
+  noindex?: boolean;
+}
+const { lang, title, description, path, image = '/og.png', noindex = false } = Astro.props;
+const base = Astro.site ?? new URL('https://moncandidat.fr');
+const canonical = new URL(localizePath(lang, path), base).href;
+const frUrl = new URL(localizePath('fr', path), base).href;
+const enUrl = new URL(localizePath('en', path), base).href;
+const ogImage = new URL(image, base).href;
+const matomoUrl = import.meta.env.PUBLIC_MATOMO_URL as string | undefined;
+const matomoSiteId = import.meta.env.PUBLIC_MATOMO_SITE_ID as string | undefined;
+const fullTitle = title.includes(site.email) ? title : `${title} — Camille Martin`;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="fr" href={frUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={frUrl} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Camille Martin" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_GB'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0A1410" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {matomoUrl && matomoSiteId && (
+      <script is:inline define:vars={{ matomoUrl, matomoSiteId }}>
+        var _paq = window._paq = window._paq || [];
+        _paq.push(['disableCookies']);
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
+        (function () {
+          var u = matomoUrl.replace(/\/$/, '') + '/';
+          _paq.push(['setTrackerUrl', u + 'matomo.php']);
+          _paq.push(['setSiteId', matomoSiteId]);
+          var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
+          g.async = true; g.src = u + 'matomo.js'; s.parentNode.insertBefore(g, s);
+        })();
+      </script>
+    )}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{lang === 'fr' ? 'Aller au contenu' : 'Skip to content'}</a>
+    <Header lang={lang} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

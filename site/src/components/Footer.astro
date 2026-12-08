@@ -1,0 +1,53 @@
+---
+import { useTranslations, localizePath } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+import { site } from '../data/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <strong>Camille Martin</strong>
+        <p style="color: var(--text-muted); max-width: 34ch; margin: 0.5rem 0 0; font-size: 0.92rem;">
+          {t('site.tagline')}
+        </p>
+      </div>
+      <div>
+        <span class="share-label">{lang === 'fr' ? 'Campagne' : 'Campaign'}</span>
+        <ul>
+          <li><a href={localizePath(lang, 'programme')}>{t('nav.programme')}</a></li>
+          <li><a href={localizePath(lang, 'agenda')}>{t('nav.agenda')}</a></li>
+          <li><a href={localizePath(lang, 'actualites')}>{t('nav.actualites')}</a></li>
+          <li><a href={localizePath(lang, 'newsletter')}>{t('nav.newsletter')}</a></li>
+        </ul>
+      </div>
+      <div>
+        <span class="share-label">{lang === 'fr' ? 'Informations' : 'Information'}</span>
+        <ul>
+          <li><a href={localizePath(lang, 'legal')}>{t('footer.legal')}</a></li>
+          <li><a href={localizePath(lang, 'transparence')}>{t('footer.transparency')}</a></li>
+          <li><a href={localizePath(lang, 'faq')}>{t('nav.faq')}</a></li>
+          <li><a href={localizePath(lang, 'contact')}>{t('nav.contact')}</a></li>
+        </ul>
+      </div>
+      <div>
+        <span class="share-label">{lang === 'fr' ? 'Suivre' : 'Follow'}</span>
+        <ul>
+          <li><a href={site.social[1].href} rel="noopener noreferrer">Facebook</a></li>
+          <li><a href={site.social[2].href} rel="noopener noreferrer">X</a></li>
+          <li><a href={site.social[3].href} rel="noopener noreferrer">Telegram</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {year} Collectif de campagne · {t('footer.rights')}</span>
+      <span>{lang === 'fr' ? 'Site auto-hébergé · Sans cookie publicitaire' : 'Self-hosted site · No advertising cookies'}</span>
+    </div>
+  </div>
+</footer>

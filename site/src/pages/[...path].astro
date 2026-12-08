@@ -1,0 +1,77 @@
+---
+import Home from '../components/pages/Home.astro';
+import Programme from '../components/pages/Programme.astro';
+import Agenda from '../components/pages/Agenda.astro';
+import Actualites from '../components/pages/Actualites.astro';
+import Article from '../components/pages/Article.astro';
+import FormPage from '../components/pages/FormPage.astro';
+import ProsePage from '../components/pages/ProsePage.astro';
+import InfoPage from '../components/pages/InfoPage.astro';
+import SearchPage from '../components/pages/SearchPage.astro';
+import { loadArticles } from '../lib/content-source';
+import type { Lang } from '../i18n/ui';
+
+const pages = {
+  home: Home,
+  programme: Programme,
+  agenda: Agenda,
+  actualites: Actualites,
+  article: Article,
+  newsletter: FormPage,
+  contact: FormPage,
+  signalement: FormPage,
+  faq: InfoPage,
+  legal: InfoPage,
+  transparence: InfoPage,
+  medias: InfoPage,
+  debats: InfoPage,
+  candidat: ProsePage,
+  circonscription: ProsePage,
+  recherche: SearchPage,
+} as const;
+
+type PageKey = keyof typeof pages;
+
+export async function getStaticPaths() {
+  const staticRoutes: { slug: string; page: PageKey }[] = [
+    { slug: '', page: 'home' },
+    { slug: 'programme', page: 'programme' },
+    { slug: 'agenda', page: 'agenda' },
+    { slug: 'actualites', page: 'actualites' },
+    { slug: 'newsletter', page: 'newsletter' },
+    { slug: 'contact', page: 'contact' },
+    { slug: 'signalement', page: 'signalement' },
+    { slug: 'faq', page: 'faq' },
+    { slug: 'legal', page: 'legal' },
+    { slug: 'transparence', page: 'transparence' },
+    { slug: 'medias', page: 'medias' },
+    { slug: 'debats', page: 'debats' },
+    { slug: 'candidat', page: 'candidat' },
+    { slug: 'circonscription', page: 'circonscription' },
+    { slug: 'recherche', page: 'recherche' },
+  ];
+  const langs: Lang[] = ['fr', 'en'];
+  const paths: { params: { path?: string }; props: { lang: Lang; page: PageKey; slug?: string } }[] = [];
+  for (const lang of langs) {
+    const prefix = lang === 'fr' ? '' : 'en/';
+    for (const route of staticRoutes) {
+      paths.push({
+        params: { path: (prefix + route.slug).replace(/\/$/, '') || undefined },
+        props: { lang, page: route.page },
+      });
+    }
+    const articles = await loadArticles(lang);
+    for (const article of articles) {
+      paths.push({
+        params: { path: `${prefix}actualites/${article.slug}` },
+        props: { lang, page: 'article', slug: article.slug },
+      });
+    }
+  }
+  return paths;
+}
+
+const { lang, page, slug } = Astro.props as { lang: Lang; page: PageKey; slug?: string };
+const Page = pages[page];
+---
+<Page lang={lang} page={page} slug={slug} />

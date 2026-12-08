@@ -1,0 +1,104 @@
+---
+import Base from '../../layouts/Base.astro';
+import ShareButtons from '../../components/ShareButtons.astro';
+import { home, articles, events, getContent } from '../../data/content';
+import { useTranslations, localizePath, formatDate } from '../../i18n/utils';
+import type { Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const h = getContent(home, lang);
+const latest = articles.slice(0, 3);
+const next = events.slice(0, 2);
+const url = Astro.url.href;
+---
+<Base lang={lang} title={h.title} description={h.lead} path="">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">{h.eyebrow}</p>
+      <h1>{h.title}</h1>
+      <p class="lead">{h.lead}</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href={localizePath(lang, 'programme')}>{lang === 'fr' ? 'Découvrir le programme' : 'Explore the programme'}</a>
+        <a class="btn btn-secondary" href={localizePath(lang, 'newsletter')}>{t('nav.newsletter')}</a>
+      </div>
+      <ul class="stats">
+        {h.stats.map((s) => <li><strong>{s.value}</strong><span>{s.label}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{lang === 'fr' ? 'Nos priorités' : 'Our priorities'}</h2>
+      </div>
+      <div class="grid">
+        {h.pillars.map((p) => (
+          <article class="card">
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{t('actualites.title')}</h2>
+        <p>{t('actualites.lead')}</p>
+      </div>
+      <div class="stack">
+        {latest.map((a) => (
+          <article class="item">
+            <time datetime={a.date}>{formatDate(a.date, lang)}</time>
+            <div>
+              <h3><a href={localizePath(lang, `actualites/${a.slug}`)}>{a.title}</a></h3>
+              <p>{a.excerpt}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p style="margin-top: 1.25rem"><a href={localizePath(lang, 'actualites')}>{lang === 'fr' ? 'Toutes les actualités' : 'All news'} →</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>{t('agenda.title')}</h2>
+        <p>{t('agenda.lead')}</p>
+      </div>
+      <div class="stack">
+        {next.map((e) => (
+          <article class="item">
+            <time datetime={e.start}>{formatDate(e.start, lang, true)}</time>
+            <div>
+              <h3><a href={localizePath(lang, 'agenda')}>{e.title}</a></h3>
+              <p>{e.description}</p>
+              <p class="meta">{e.place}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="card" style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between;">
+        <div>
+          <h2 style="margin: 0 0 0.35rem;">{t('newsletter.title')}</h2>
+          <p style="margin: 0;">{t('newsletter.lead')}</p>
+        </div>
+        <a class="btn btn-primary" href={localizePath(lang, 'newsletter')}>{t('form.submit.newsletter')}</a>
+      </div>
+      <div style="margin-top: 1.5rem;">
+        <ShareButtons lang={lang} url={url} title={h.title} />
+      </div>
+    </div>
+  </section>
+</Base>

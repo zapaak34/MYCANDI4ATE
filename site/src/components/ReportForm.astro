@@ -1,0 +1,28 @@
+---
+import { useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<form data-form="report" data-msg-ok={t('form.success')} data-msg-err={t('form.error')} data-msg-invalid={t('form.error')} data-consent-text={t('form.consent')} novalidate>
+  <div class="field">
+    <label for="rp-message">{t('form.message')} <span class="req" aria-hidden="true">*</span></label>
+    <textarea id="rp-message" name="message" required minlength="10" maxlength="5000" placeholder="Décrivez l’information, où vous l’avez vue, et si possible le lien source."></textarea>
+  </div>
+  <div class="field">
+    <label for="rp-email">{t('form.email')}</label>
+    <input id="rp-email" name="email" type="email" autocomplete="email" maxlength="254" />
+  </div>
+  <label class="check">
+    <input type="checkbox" name="consent" required />
+    <span>{t('form.consent')} <span class="req" aria-hidden="true">*</span></span>
+  </label>
+  <div class="hp" aria-hidden="true">
+    <label for="rp-website">Website</label>
+    <input id="rp-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <button class="btn btn-primary" type="submit">{t('form.submit.report')}</button>
+  <p class="form-status" data-status role="status" aria-live="polite"></p>
+</form>

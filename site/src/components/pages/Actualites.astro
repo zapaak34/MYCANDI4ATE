@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import ShareButtons from '../../components/ShareButtons.astro';
+import { loadArticles } from '../../lib/content-source';
+import { useTranslations, localizePath, formatDate } from '../../i18n/utils';
+import type { Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const items = await loadArticles(lang);
+---
+<Base lang={lang} title={t('actualites.title')} description={t('actualites.lead')} path="actualites">
+  <div class="page-head wrap">
+    <h1>{t('actualites.title')}</h1>
+    <p>{t('actualites.lead')}</p>
+  </div>
+  <section class="section">
+    <div class="wrap">
+      {items.length === 0 ? (
+        <p class="notice">{t('empty')}</p>
+      ) : (
+        <div class="stack">
+          {items.map((a) => (
+            <article class="item">
+              <time datetime={a.date}>{formatDate(a.date, lang)}</time>
+              <div>
+                <h3><a href={localizePath(lang, `actualites/${a.slug}`)}>{a.title}</a></h3>
+                <p>{a.excerpt}</p>
+                <p class="meta"><a href={localizePath(lang, `actualites/${a.slug}`)}>{t('label.readMore')} →</a></p>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+      <div style="margin-top: 2rem">
+        <ShareButtons lang={lang} url={Astro.url.href} title={t('actualites.title')} />
+      </div>
+    </div>
+  </section>
+</Base>

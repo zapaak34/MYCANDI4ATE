@@ -1,0 +1,52 @@
+---
+import { navItems } from '../data/content';
+import { useTranslations, localizePath, switchLangPath } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const currentPath = Astro.url.pathname.replace(/^\/en(\/|$)/, '/').replace(/\/+$/, '') || '/';
+const other: Lang = lang === 'fr' ? 'en' : 'fr';
+---
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href={localizePath(lang, '')}>
+      <span>{t('site.name')}</span>
+      <small>{t('site.tagline')}</small>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label={t('nav.home')}>
+      ☰
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Navigation">
+      <ul>
+        {navItems.map((item) => {
+          const href = localizePath(lang, item.path);
+          const isCurrent = currentPath === `/${item.path}`;
+          return (
+            <li>
+              <a href={href} aria-current={isCurrent ? 'page' : undefined}>{t(item.key)}</a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-link" href={localizePath(lang, 'recherche')} aria-label={t('nav.search')} title={t('nav.search')}>⌕</a>
+      <a class="icon-link" href={switchLangPath(Astro.url, other)} hreflang={other} lang={other} aria-label={t('label.language')} title={t('label.language')}>
+        {other.toUpperCase()}
+      </a>
+    </div>
+  </div>
+</header>
+<script is:inline>
+  const btn = document.querySelector('.nav-toggle');
+  const nav = document.getElementById('main-nav');
+  if (btn && nav) {
+    btn.addEventListener('click', () => {
+      const open = nav.getAttribute('data-open') === 'true';
+      nav.setAttribute('data-open', String(!open));
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+  }
+</script>

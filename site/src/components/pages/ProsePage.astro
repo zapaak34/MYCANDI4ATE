@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import ShareButtons from '../../components/ShareButtons.astro';
+import { candidate, district, getContent } from '../../data/content';
+import { useTranslations } from '../../i18n/utils';
+import type { Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang; page: 'candidat' | 'circonscription' }
+const { lang, page } = Astro.props;
+const t = useTranslations(lang);
+const content = getContent(page === 'candidat' ? candidate : district, lang);
+const path = page === 'candidat' ? 'candidat' : 'circonscription';
+---
+<Base lang={lang} title={content.title} description={content.paragraphs[0]} path={path}>
+  <div class="page-head wrap">
+    <h1>{content.title}</h1>
+  </div>
+  <section class="section">
+    <div class="wrap prose">
+      {content.paragraphs.map((p) => <p>{p}</p>)}
+      <div style="margin-top: 2rem">
+        <ShareButtons lang={lang} url={Astro.url.href} title={content.title} />
+      </div>
+    </div>
+  </section>
+</Base>

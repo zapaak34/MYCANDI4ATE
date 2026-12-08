@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import ShareButtons from '../../components/ShareButtons.astro';
+import { events } from '../../data/content';
+import { useTranslations, localizePath, formatDate } from '../../i18n/utils';
+import type { Lang } from '../../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const now = Date.now();
+const sorted = [...events].sort((a, b) => a.start.localeCompare(b.start));
+---
+<Base lang={lang} title={t('agenda.title')} description={t('agenda.lead')} path="agenda">
+  <div class="page-head wrap">
+    <h1>{t('agenda.title')}</h1>
+    <p>{t('agenda.lead')}</p>
+    <p style="margin-top: 1rem"><a href={`${lang === 'fr' ? '' : '/en'}/agenda/all.ics`} download>{lang === 'fr' ? 'S’abonner à tout l’agenda (.ics)' : 'Subscribe to the whole calendar (.ics)'}</a></p>
+  </div>
+  <section class="section">
+    <div class="wrap">
+      <div class="stack">
+        {sorted.map((e) => (
+          <article class="item">
+            <time datetime={e.start}>{formatDate(e.start, lang, true)}</time>
+            <div>
+              <h3>{e.title}</h3>
+              <p>{e.description}</p>
+              <p class="meta">{e.place} · {new Date(e.start).getTime() >= now ? t('event.upcoming') : t('event.past')}</p>
+              <div class="item-actions">
+                <a class="btn btn-secondary" href={`${lang === 'fr' ? '' : '/en'}/agenda/${e.slug}.ics`} aria-label={`${t('label.addCalendar')} — ${e.title}`}>{t('label.addCalendar')}</a>
+                {e.liveUrl && <a class="btn btn-secondary" href={e.liveUrl} rel="noopener noreferrer">{t('label.watchLive')}</a>}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div style="margin-top: 2rem">
+        <ShareButtons lang={lang} url={Astro.url.href} title={t('agenda.title')} />
+      </div>
+    </div>
+  </section>
+</Base>

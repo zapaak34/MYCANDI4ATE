@@ -1,0 +1,119 @@
+{
+  "workflow_version": "1.2.0",
+  "timestamps": {
+    "started": "2026-12-08T01:03:00+00:00",
+    "last_updated": "2026-12-08T02:10:00+00:00"
+  },
+  "mode": "full_rescan",
+  "scan_level": "deep",
+  "project_root": "/home/cocow/Desktop/PROJETS/MON_CANDIDAT",
+  "project_knowledge": "/home/cocow/Desktop/PROJETS/MON_CANDIDAT/Docs",
+  "completed_steps": [
+    {
+      "step": "step_1",
+      "status": "completed",
+      "timestamp": "2026-12-08T01:06:00+00:00",
+      "summary": "Reclassified: monolith, project_type_id=web"
+    },
+    {
+      "step": "step_2",
+      "status": "completed",
+      "timestamp": "2026-12-08T01:08:00+00:00",
+      "summary": "Existing docs inventory unchanged (11 docs)"
+    },
+    {
+      "step": "step_3",
+      "status": "completed",
+      "timestamp": "2026-12-08T01:10:00+00:00",
+      "summary": "Stack confirmed: vanilla HTML/CSS/JS + Chart.js 4.4.1 + Leaflet 1.9.4"
+    },
+    {
+      "step": "step_4",
+      "status": "completed",
+      "timestamp": "2026-12-08T01:35:00+00:00",
+      "summary": "Deep scan batch A+B: read script.js (2535), app.js (3323), landing.html, actualites.html, index.html fully; exact endpoints, payloads, localStorage keys, modules, routes"
+    },
+    {
+      "step": "step_5",
+      "status": "completed",
+      "timestamp": "2026-12-08T02:00:00+00:00",
+      "summary": "Regenerated api-contracts.md + data-models.md (deep)"
+    },
+    {
+      "step": "step_6",
+      "status": "completed",
+      "timestamp": "2026-12-08T02:02:00+00:00",
+      "summary": "Regenerated component-inventory.md (deep)"
+    },
+    {
+      "step": "step_7",
+      "status": "completed",
+      "timestamp": "2026-12-08T02:04:00+00:00",
+      "summary": "Regenerated architecture.md (code) + source-tree-analysis.md"
+    },
+    {
+      "step": "step_8",
+      "status": "completed",
+      "timestamp": "2026-12-08T02:06:00+00:00",
+      "summary": "Regenerated development-guide.md"
+    },
+    {
+      "step": "step_9",
+      "status": "completed",
+      "timestamp": "2026-12-08T02:08:00+00:00",
+      "summary": "Regenerated project-overview.md + index.md"
+    },
+    {
+      "step": "step_10",
+      "status": "completed",
+      "timestamp": "2026-12-08T02:09:00+00:00",
+      "summary": "Created proposition-technologie.md (WordPress self-hosted, decisive reco; T-1)"
+    },
+    {
+      "step": "step_11",
+      "status": "completed",
+      "timestamp": "2026-12-08T02:10:00+00:00",
+      "summary": "Validation: no incomplete markers, index links resolved (fixed missing LANDING/DASHBOARD_PAGE refs)"
+    }
+  ],
+  "current_step": "step_12",
+  "findings": {
+    "project_classification": "monolith, 1 part, web",
+    "batches_completed": [
+      {
+        "path": "Docs/landing_temp/page",
+        "files_scanned": 4,
+        "summary": "script.js: 9 IIFE modules, 1 fetch POST (ENDPOINT vide), i18n FR/EN, theme+lang localStorage; actualites.html self-contained (10 articles inline, theme toggle)"
+      },
+      {
+        "path": "Docs/dashboard_temp/page",
+        "files_scanned": 3,
+        "summary": "app.js: 6 AppModules (accueil, landing, liste, evenements, actions, profil), routeur hash 19 routes, DEMO data, localStorage moncandidat:data:v1, Chart.js+Leaflet, auth simulée"
+      }
+    ],
+    "api_summary": "Landing: 1 fetch POST vers ENDPOINT vide (payload participant complet) + newsletter local-only + WhatsApp deep link. Dashboard: 0 réseau.",
+    "data_summary": "localStorage: landing theme/lang; dashboard moncandidat:data:v1 {demo,stores}, adm-theme, adm-sb"
+  },
+  "project_types": [
+    {
+      "part_id": "root",
+      "project_type_id": "web",
+      "display_name": "MON_CANDIDAT (web statique)"
+    }
+  ],
+  "user_context": "Deep scan des prototypes + proposition technologique production (demos restent demos)",
+  "outputs_generated": [
+    "project-scan-report.json",
+    "api-contracts.md",
+    "data-models.md",
+    "component-inventory.md",
+    "architecture.md",
+    "source-tree-analysis.md",
+    "development-guide.md",
+    "project-overview.md",
+    "index.md",
+    "proposition-technologie.md"
+  ],
+  "resume_instructions": "Scan complete; workflow finished (completed).",
+  "workflow_status": "completed"
+}

@@ -1,0 +1,32 @@
+---
+import { useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<form data-form="newsletter" data-msg-ok={t('form.checkEmail')} data-msg-err={t('form.error')} data-msg-invalid={t('form.error')} data-consent-text={t('form.consent')} novalidate>
+  <div class="field">
+    <label for="nl-email">{t('form.email')} <span class="req" aria-hidden="true">*</span></label>
+    <input id="nl-email" name="email" type="email" autocomplete="email" required maxlength="254" />
+  </div>
+  <div class="field">
+    <label for="nl-first">{t('form.firstName')}</label>
+    <input id="nl-first" name="first_name" type="text" autocomplete="given-name" maxlength="80" />
+  </div>
+  <div class="field">
+    <label for="nl-const">{t('form.constituency')}</label>
+    <input id="nl-const" name="constituency" type="text" maxlength="120" />
+  </div>
+  <label class="check">
+    <input type="checkbox" name="consent" required />
+    <span>{t('form.consent')} <span class="req" aria-hidden="true">*</span></span>
+  </label>
+  <div class="hp" aria-hidden="true">
+    <label for="nl-website">Website</label>
+    <input id="nl-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <button class="btn btn-primary" type="submit">{t('form.submit.newsletter')}</button>
+  <p class="form-status" data-status role="status" aria-live="polite"></p>
+</form>
