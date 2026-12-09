@@ -1,0 +1,236 @@
+{
+  "articles": [
+    {
+      "cat": "Terrain",
+      "date": "7 déc. 2026",
+      "dateISO": "2026-12-07",
+      "auteur": "Léa M. (à valider)",
+      "avatar": "L",
+      "titre": "Rencontres de quartier : les habitants prennent la parole",
+      "extrait": "Ce week-end, plusieurs rencontres citoyennes ont réuni voisins, commerçants et associations autour d'une question simple : que faut-il améliorer en priorité dans notre quartier ? Retour sur des échanges ouverts et concrets.",
+      "contenu": [
+        "Dans la salle polyvalente, des habitants de tous âges se sont installés en cercle, sans estrade ni discours d'ouverture. L'idée était de laisser chacun présenter, en quelques minutes, ce qui compte le plus pour sa rue : l'eau, l'éclairage, l'école, les marchés ou les transports du quotidien.",
+        "Les jeunes ont insisté sur les formations et les premiers emplois, les parents sur la sécurité du chemin de l'école, les commerçantes sur l'accès aux marchés. Chaque contribution a été notée sur un tableau visible de tous, afin que personne ne reparte avec le sentiment de ne pas avoir été entendu.",
+        "Les échanges ont aussi fait émerger des propositions très pratiques : des ateliers de quartier pour réparer plutôt que jeter, des permanences d'information pour les démarches administratives et des temps de nettoyage collectif. Beaucoup ont souligné que les meilleures idées viennent souvent de ceux qui vivent les problèmes au quotidien.",
+        "D'autres rendez-vous sont prévus dans les prochaines semaines, dans des lieux différents et à des horaires adaptés aux familles comme aux actifs. L'objectif reste le même : écouter d'abord, noter les priorités, puis revenir expliquer ce qui peut être fait et dans quel délai, avec honnêteté."
+      ],
+      "image": {
+        "fichier": "actu-1.webp",
+        "prompt": "Neighbourhood citizens' meeting in a bright community hall in a Cameroonian city, people of all ages seated in a circle, seen from behind and from a distance, flipchart without readable writing, realistic documentary photo, natural daylight, 4:3 ratio, minimum width 1024 px, dominant green tones (#30B155 / #22C55E) with small orange accents (#F97316), no text, no faces in close-up",
+        "negativePrompt": "unreadable text, letters, logo, watermark, flag, distorted face, deformed hands, blurry crowd, cartoon style, overexposed, identifiable real person",
+        "alt": "Réunion citoyenne en cercle dans une salle de quartier"
+      },
+      "sources": [],
+      "statut": "test - à valider"
+    },
+    {
+      "cat": "Environnement",
+      "date": "4 déc. 2026",
+      "dateISO": "2026-12-04",
+      "auteur": "Sarah D. (à valider)",
+      "avatar": "S",
+      "titre": "Journée de l'environnement : des arbres plantés à Douala",
+      "extrait": "Le 5 juin 2026, des volontaires ont planté des arbres à Douala pour rendre la ville plus verte. Une initiative qui rappelle l'intérêt de la forêt urbaine, de l'eau préservée et d'espaces ombragés pour tous.",
+      "contenu": [
+        "À l'occasion de la Journée mondiale de l'environnement, le 5 juin 2026, une opération de plantation a eu lieu à Douala avec de nombreux volontaires. L'entreprise Orange Cameroun, à l'origine de l'initiative, l'a présentée comme une action parmi d'autres pour rendre les villes plus vertes.",
+        "Selon le bilan à mi-parcours de son programme de reboisement, plus de 540 hectares ont déjà été reboisés et plus de 1,3 million d'arbres plantés. Ces chiffres sont ceux annoncés par l'entreprise ; ils méritent d'être suivis dans la durée, arbre après arbre.",
+        "Un arbre en ville apporte de l'ombre, aide à rafraîchir les rues et protège les sols lors des fortes pluies. Mais il doit être entretenu : arrosage, choix d'espèces adaptées et implication des riverains font la différence entre une plantation symbolique et une vraie forêt urbaine.",
+        "Dans un quartier, tout commence souvent petit : un alignement d'arbres devant l'école, un espace partagé près du marché, un comité de voisins qui s'engage à surveiller les jeunes plants. Ces gestes simples, répétés, construisent un cadre de vie plus agréable pour tous."
+      ],
+      "image": {
+        "fichier": "actu-2.webp",
+        "prompt": "Volunteers planting young trees along a city street in Douala, Cameroon, backs and hands at work, wheelbarrow and saplings, lush greenery, realistic documentary photo, natural daylight, 4:3 ratio, minimum width 1024 px, dominant green tones (#30B155 / #22C55E) with small orange accents (#F97316), no text, no faces in close-up",
+        "negativePrompt": "unreadable text, letters, logo, watermark, flag, distorted face, deformed hands, blurry crowd, cartoon style, overexposed, identifiable real person",
+        "alt": "Volontaires plantant de jeunes arbres le long d'une rue"
+      },
+      "sources": [
+        {
+          "titre": "Cameroun: Orange Cameroun se mobilise pour rendre les villes plus vertes",
+          "url": "https://fr.allafrica.com/stories/202606110426.html",
+          "date": "2026-06-11"
+        }
+      ],
+      "statut": "test - à valider"
+    },
+    {
+      "cat": "Services publics",
+      "date": "1 déc. 2026",
+      "dateISO": "2026-12-01",
+      "auteur": "Léa M. (à valider)",
+      "avatar": "L",
+      "titre": "Santé : lancement du Pacte santé 2026 et d'un projet régional",
+      "extrait": "Le 18 novembre 2026, Yaoundé a lancé un projet régional de sécurité sanitaire et l'élaboration du Pacte santé 2026. Pour les habitants, l'enjeu est concret : des soins de proximité plus accessibles et mieux organisés.",
+      "contenu": [
+        "Selon Cameroon Tribune, le Cameroun a lancé à Yaoundé, le 18 novembre 2026, la mise en œuvre du Projet de sécurité sanitaire en Afrique de l'Ouest et du Centre, phase III, ainsi que le processus d'élaboration du Pacte santé du Cameroun 2026.",
+        "Le projet doit aussi appuyer la formation de 3 000 agents communautaires de santé animale et le séquençage génomique au Laboratoire national vétérinaire, dans une approche « Une seule santé » qui relie santé humaine, santé animale et environnement, selon les informations publiées par le quotidien.",
+        "Au plus près des familles, les agents de santé communautaires polyvalents jouent un rôle clé. Selon l'UNICEF, lors du forum de novembre 2024, 9 932 agents sur 25 000 prévus travaillaient déjà dans 138 des 205 districts sanitaires, soit une couverture de 39,7 %.",
+        "Pour un habitant, cela se traduit par des questions simples : un centre de santé proche, des agents formés, des médicaments disponibles, un accueil respectueux. Un pacte n'a de valeur que s'il est discuté avec les communautés et suivi sur le terrain, village après village et quartier après quartier."
+      ],
+      "image": {
+        "fichier": "actu-3.webp",
+        "prompt": "Community health worker welcoming a mother and child at the entrance of a small rural health centre in Cameroon, seen from a distance, tidy courtyard, vaccination cooler on a table, realistic documentary photo, natural daylight, 4:3 ratio, minimum width 1024 px, dominant green tones (#30B155 / #22C55E) with small orange accents (#F97316), no text, no faces in close-up",
+        "negativePrompt": "unreadable text, letters, logo, watermark, flag, distorted face, deformed hands, blurry crowd, cartoon style, overexposed, identifiable real person",
+        "alt": "Agente de santé accueillant une famille devant un centre de santé"
+      },
+      "sources": [
+        {
+          "titre": "Sécurité sanitaire: Deux initiatives pour un système plus fort (Cameroon Tribune, extrait accessible)",
+          "url": "https://cameroon-tribune.cm/article.html/82781/fr.html/details_2",
+          "date": "2026-11-19"
+        },
+        {
+          "titre": "Le premier forum sur les soins primaires et l'institutionnalisation de la santé communautaire (UNICEF)",
+          "url": "https://www.unicef.org/cameroon/fr/le-premier-forum-sur-les-soins-primaires-et-linstitutionnalisation-de-la-sant%C3%A9-communautaire",
+          "date": "2025-01-29"
+        }
+      ],
+      "statut": "test - à valider"
+    },
+    {
+      "cat": "Éducation",
+      "date": "27 nov. 2026",
+      "dateISO": "2026-11-27",
+      "auteur": "Sarah D. (à valider)",
+      "avatar": "S",
+      "titre": "Rentrée 2026-2027 : l'école reprend, le calendrier est fixé",
+      "extrait": "La rentrée scolaire 2026-2027 a eu lieu le 7 septembre. Le calendrier publié en août prévoit trois trimestres et une fin d'année fixée au 30 juillet 2027 : de quoi s'organiser en famille.",
+      "contenu": [
+        "La rentrée scolaire 2026-2027 a été fixée au lundi 7 septembre 2026. Pour le préscolaire et le primaire, les autorités attendaient environ 6 557 494 élèves, dont 748 689 au préscolaire et 5 808 805 au primaire, selon les chiffres publiés par Cameroon Tribune.",
+        "Un arrêté conjoint des ministres de l'Éducation de base et des Enseignements secondaires, rendu public le 14 août 2026, divise l'année en trois trimestres, avec deux périodes d'interruption des classes. L'année scolaire s'achèvera le 30 juillet 2027. Les examens de l'éducation de base se tiendront entre le 10 mai et le 30 juillet 2027.",
+        "Le Conseil de cabinet du 27 juillet 2026 a mis en avant la sécurisation des établissements et le suivi des cantines scolaires, d'après 237online. Pour les parents, une école sûre, accessible et sans frais illicites est la première condition de la réussite.",
+        "Au niveau d'une commune ou d'un quartier, on peut aider à bien démarrer l'année : soutien scolaire bénévole, collecte de fournitures, associations de parents actives, accueil des enfants déplacés. Une communauté qui s'investit dans son école donne plus de chances à chaque enfant."
+      ],
+      "image": {
+        "fichier": "actu-4.webp",
+        "prompt": "Primary school pupils in simple uniforms walking into a school courtyard in Cameroon in the morning, seen from behind, a teacher greeting them in the distance, trees and classrooms, realistic documentary photo, natural daylight, 4:3 ratio, minimum width 1024 px, dominant green tones (#30B155 / #22C55E) with small orange accents (#F97316), no text, no faces in close-up",
+        "negativePrompt": "unreadable text, letters, logo, watermark, flag, distorted face, deformed hands, blurry crowd, cartoon style, overexposed, identifiable real person",
+        "alt": "Élèves entrant dans la cour d'une école le matin"
+      },
+      "sources": [
+        {
+          "titre": "« Nous voulons créer des environnements d'apprentissage protecteurs » (Cameroon Tribune)",
+          "url": "https://cameroon-tribune.cm/articles/11783/fr/details_2",
+          "date": "non affichée"
+        },
+        {
+          "titre": "Cameroun : le gouvernement publie le calendrier de l'année scolaire 2026/2027 (Journal du Cameroun)",
+          "url": "https://fr.journalducameroun.com/cameroun-le-gouvernement-publie-le-calendrier-de-lannee-scolaire-2026-2027/",
+          "date": "non affichée (arrêté du 2026-08-14)"
+        },
+        {
+          "titre": "Conseil de cabinet : rentrée scolaire et bilan de l'enseignement supérieur (237online)",
+          "url": "https://www.237online.com/rentree-scolaire-2026-conseil-cabinet/",
+          "date": "2026-07-27"
+        }
+      ],
+      "statut": "test - à valider"
+    },
+    {
+      "cat": "Agriculture",
+      "date": "24 nov. 2026",
+      "dateISO": "2026-11-24",
+      "auteur": "Léa M. (à valider)",
+      "avatar": "L",
+      "titre": "Premier marché bio de Bangangté : le local à l'honneur",
+      "extrait": "Le 1er août 2026, l'esplanade de l'ancienne mairie de Bangangté a accueilli son tout premier marché biologique, à l'appel du Collectif des producteurs bio du Ndé. Une belle vitrine pour les circuits courts.",
+      "contenu": [
+        "Le 1er août 2026, de 10 h à 18 h, l'esplanade de l'ancienne mairie de Bangangté a vibré au rythme de la terre. À l'appel du Collectif des producteurs bio du Ndé, ce marché biologique inédit a animé le centre-ville de la ville.",
+        "Selon l'article publié par AllAfrica, le Centre de formation professionnelle en agroécologie y a participé, et des structures de formation et des professionnels de la santé se sont unis aux producteurs. Cette alliance montre qu'agriculture, formation et santé peuvent avancer ensemble au niveau local.",
+        "À l'échelle nationale, il a été décidé le 13 mai 2026 de suspendre les importations de maïs, afin de permettre aux producteurs locaux d'écouler leurs stocks. Cameroon Tribune rapporte qu'en juin, des producteurs ont plaidé pour que l'argent consacré aux importations reste dans le pays.",
+        "Pour les familles, acheter local, c'est souvent manger plus frais et soutenir directement un voisin agriculteur. Marchés de producteurs, paniers hebdomadaires, groupements de vente : les circuits courts se construisent pas à pas, avec des prix lisibles et un dialogue direct entre producteurs et consommateurs."
+      ],
+      "image": {
+        "fichier": "actu-5.webp",
+        "prompt": "Open-air organic farmers' market in a small Cameroonian town, stalls with fresh vegetables, plantains and fruit, vendors and shoppers seen from a distance, sunny day, realistic documentary photo, natural daylight, 4:3 ratio, minimum width 1024 px, dominant green tones (#30B155 / #22C55E) with small orange accents (#F97316), no text, no faces in close-up",
+        "negativePrompt": "unreadable text, letters, logo, watermark, flag, distorted face, deformed hands, blurry crowd, cartoon style, overexposed, identifiable real person",
+        "alt": "Étals de légumes frais lors d'un marché de producteurs"
+      },
+      "sources": [
+        {
+          "titre": "Cameroun: Le cfpa participe au tout premier marché bio de la ville de Bangangté (AllAfrica)",
+          "url": "https://fr.allafrica.com/stories/202609010320.html",
+          "date": "2026-09-01"
+        },
+        {
+          "titre": "Maïs: Le Cameroun suspend les importations (Cameroon Tribune)",
+          "url": "https://www.cameroon-tribune.cm/articles/11148/en/mais-le-cameroun-suspend-les-importations",
+          "date": "2026-05-15"
+        },
+        {
+          "titre": "Filière maïs: Plaidoyer pour l'import-substitution (Cameroon Tribune)",
+          "url": "https://cameroon-tribune.cm/article.html/77989/fr.html/details_2",
+          "date": "2026-06-24"
+        }
+      ],
+      "statut": "test - à valider"
+    },
+    {
+      "cat": "Transports",
+      "date": "20 nov. 2026",
+      "dateISO": "2026-11-20",
+      "auteur": "Sarah D. (à valider)",
+      "avatar": "S",
+      "titre": "BRT de Yaoundé : un corridor relancé pour mieux se déplacer",
+      "extrait": "À Yaoundé, le projet de bus rapide (BRT) est relancé : le corridor Olembé-Ahala est chiffré à 36 milliards FCFA, et Douala a lancé des appels d'offres pour des voiries d'accès.",
+      "contenu": [
+        "Selon Camer.be, le projet de bus à haut niveau de service de Yaoundé a été relancé, après des années d'attente. Le coût du corridor Olembé-Ahala est chiffré à 36 milliards de FCFA, et les travaux devaient démarrer en 2026, d'après la même source.",
+        "À Douala, la Communauté urbaine a lancé en octobre 2025 les premiers appels d'offres pour aménager 12,5 kilomètres de voiries d'accès, d'après la même source. Les habitants en attendent surtout des trajets plus rapides, plus sûrs et plus prévisibles, que l'on circule en bus, à moto ou à pied.",
+        "Le défi dépasse les deux grandes villes : AllAfrica note que la mobilité urbaine s'impose comme l'un des principaux enjeux de développement en Afrique centrale, et que les investissements dans les transports de masse restent insuffisants face à l'ampleur des besoins.",
+        "Entre deux grands chantiers, il y a des gestes à portée de quartier : trottoirs dégagés, passages piétons visibles, abris pour les usagers, itinéraires sécurisés vers l'école. La mobilité douce commence souvent par un trajet à pied agréable, et chacun peut proposer des idées pour son quartier."
+      ],
+      "image": {
+        "fichier": "actu-6.webp",
+        "prompt": "Pedestrians and cyclists on a tree-lined city street in Yaoundé, Cameroon, wide sidewalk and a marked pedestrian crossing, a modern bus in the background, morning light, realistic documentary photo, natural daylight, 4:3 ratio, minimum width 1024 px, dominant green tones (#30B155 / #22C55E) with small orange accents (#F97316), no text, no faces in close-up",
+        "negativePrompt": "unreadable text, letters, logo, watermark, flag, distorted face, deformed hands, blurry crowd, cartoon style, overexposed, identifiable real person",
+        "alt": "Piétons et cyclistes sur une avenue arborée"
+      },
+      "sources": [
+        {
+          "titre": "Cameroun - BRT Yaoundé : le projet relancé, dix ans après les promesses (Camer.be)",
+          "url": "https://www.camer.be/94859/11:1/cameroun-brt-yaounde-le-projet-relance-dix-ans-apres-les-promesses.html",
+          "date": "2026-09-24"
+        },
+        {
+          "titre": "Afrique Centrale: L'urgence des transports urbains face à l'explosion démographique (AllAfrica)",
+          "url": "https://fr.allafrica.com/stories/202606240089.html",
+          "date": "2026-06-24"
+        }
+      ],
+      "statut": "test - à valider"
+    },
+    {
+      "cat": "Jeunesse",
+      "date": "17 nov. 2026",
+      "dateISO": "2026-11-17",
+      "auteur": "Léa M. (à valider)",
+      "avatar": "L",
+      "titre": "Jeunesse : 2 000 places en formation aux métiers du numérique",
+      "extrait": "Le MINEFOP a lancé un appel à candidatures pour former 2 000 jeunes aux métiers du numérique, de janvier à mai 2027. Les dossiers sont attendus jusqu'au 15 décembre 2026 : une occasion à saisir.",
+      "contenu": [
+        "Un communiqué daté du 16 novembre 2026 annonce un appel à candidatures du ministère de l'Emploi et de la Formation professionnelle pour recruter, former et accompagner vers l'emploi 2 000 jeunes Camerounais dans les métiers du numérique, d'après le site Cameroon Desks.",
+        "La formation, certifiante, se déroulera de janvier à mai 2027. Les apprenants qui remplissent les exigences passeront un examen national qui leur délivrera une certification, puis un accompagnement vers l'insertion professionnelle est prévu. La date limite de dépôt des candidatures est fixée au 15 décembre 2026.",
+        "Le sujet touche une large part de la population : selon la Banque mondiale, les 18-35 ans représentent 57 % de la population active du Cameroun, mais beaucoup peinent à accéder à l'emploi. Les formations pratiques, proches du marché du travail, sont donc très attendues.",
+        "Une précaution utile : ne jamais payer pour obtenir un emploi ou un stage, rappelle la source consultée. Pour candidater, mieux vaut passer par les sites officiels du ministère. Et si vous connaissez un jeune intéressé, partagez l'information : une bonne nouvelle circule mieux quand on la transmet."
+      ],
+      "image": {
+        "fichier": "actu-7.webp",
+        "prompt": "Young Cameroonians learning on laptops in a bright training room, small groups working together, seen from behind or at an angle, trainer pointing at a screen without readable content, realistic documentary photo, natural daylight, 4:3 ratio, minimum width 1024 px, dominant green tones (#30B155 / #22C55E) with small orange accents (#F97316), no text, no faces in close-up",
+        "negativePrompt": "unreadable text, letters, logo, watermark, flag, distorted face, deformed hands, blurry crowd, cartoon style, overexposed, identifiable real person",
+        "alt": "Jeunes en formation numérique devant des ordinateurs portables"
+      },
+      "sources": [
+        {
+          "titre": "Recrutement MINEFOP 2026 : 2000 jeunes à former aux métiers du numérique (Cameroon Desks, source secondaire)",
+          "url": "https://www.cameroondesks.com/2026/11/projet-d-clic-minefop-oif-2000-jeunes-numerique-2026-job.html",
+          "date": "2026-11-16"
+        },
+        {
+          "titre": "AFW Unlocking Cameroonian youth potential for more and better jobs (Banque mondiale)",
+          "url": "https://www.banquemondiale.org/fr/news/feature/2025/04/24/afw-unlocking-cameroonian-youth-potential-for-more-and-better-jobs",
+          "date": "2025-04-24"
+        }
+      ],
+      "statut": "test - à valider"
+    }
+  ]
+}

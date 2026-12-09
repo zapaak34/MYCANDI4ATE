@@ -133,3 +133,12 @@ Tout développement suit le **Superpowers-Driven Development** :
   - Réutiliser tokens existants (`Docs/*_temp`, `Docs/ux-design-specification.md`) ; pas de couleurs hardcodées.
 - Docs/lib/API/framework (Supabase, n8n, Meta/TikTok/YouTube/Telegram APIs, Tailwind, etc.) : `context7` AVANT code/config/fait technique (`resolve-library-id` puis `query-docs`, max 3 appels/question). Si indispo/quota, le dire explicitement.
 - Skills annexes : `ponytail-review` (revue diff), `requesting-code-review` (avant merge), `dispatching-parallel-agents` (tâches indépendantes), `writing-skills` (modif skills).
+
+## 8ter. Git (commits obligatoires, push interdit)
+
+- Avant toute modification majeure : `git status` propre + `git pull` fait.
+- Après toute modification majeure : **commit** au format §8.
+- L'agent **ne pousse jamais** : `git push` est réservé à l'utilisateur, qui décide du moment.
+- Ne jamais committer de secrets (`.env`, clés). Pas de `--force`, pas de `--amend` sur un commit déjà poussé.
+- Une « modification majeure » = plusieurs fichiers, architecture, schémas/migrations, config de déploiement, ou une feature entière.
+- Si le commit échoue ou le dépôt est sale de façon inattendue : stop, signale, ne force rien.

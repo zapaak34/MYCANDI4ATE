@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actualités — MYCANDIDATE</title>
+<meta name="description" content="Les actualités de la campagne : actions de terrain, engagements et vie du mouvement.">
+<meta name="theme-color" content="#FFFFFF">
+
+<script>
+  // Applique le thème mémorisé (clé partagée avec la landing) avant le rendu.
+  (function () {
+    try {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<style>
+/* ==========================================================================
+   1. VARIABLES DE THÈME
+   Palette commune + déclinaison claire (par défaut) et sombre.
+   ========================================================================== */
+
+:root {
+  --primary: #1D4ED8;
+  --primary-strong: #1E40AF;
+  --secondary: #38BDF8;
+  --tertiary: #FACC15;
+  --accent: #38BDF8;
+  --orange: #38BDF8;
+
+  /* Thème clair */
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #F5F9FF;
+  --border: rgba(12,27,51,.10);
+  --border-strong: rgba(29,78,216,.24);
+  --text: #0C1B33;
+  --text-muted: #566A85;
+  --badge-bg: rgba(255, 255, 255, .92);
+  --grad-title: linear-gradient(100deg, #1E40AF 8%, #0284C7 58%, #CA8A04 100%);
+
+  --shadow: 0 18px 34px -26px rgba(10,20,36, .55);
+  --shadow-hover: 0 24px 44px -24px rgba(10,20,36, .5);
+
+  --radius: 16px;
+  --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --primary: #1D4ED8;
+  --primary-strong: #38BDF8;
+  --orange: #38BDF8;
+
+  --bg: #0A1424;
+  --surface: #0A1424;
+  --surface-2: #12203A;
+  --border: rgba(56,189,248,.18);
+  --border-strong: rgba(56,189,248,.36);
+  --text: #F4F8FF;
+  --text-muted: #9FB3CE;
+  --badge-bg: rgba(10,20,36, .85);
+  --grad-title: linear-gradient(100deg, #1D4ED8 8%, #38BDF8 58%, #FACC15 100%);
+
+  --shadow: 0 18px 34px -26px rgba(0, 0, 0, .9);
+  --shadow-hover: 0 24px 44px -24px rgba(0, 0, 0, .9);
+
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   2. BASE
+   ========================================================================== */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+  /* Deux halos verts subtils, comme sur les autres pages du projet */
+  background-image:
+    radial-gradient(760px 420px at 6% -10%, rgba(56,189,248, .10), transparent 62%),
+    radial-gradient(700px 420px at 100% -4%, rgba(250,204,21, .16), transparent 64%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .35s ease, color .35s ease;
+}
+
+html[data-theme="dark"] body {
+  background-image:
+    radial-gradient(760px 420px at 6% -10%, rgba(56,189,248, .16), transparent 62%),
+    radial-gradient(700px 420px at 100% -4%, rgba(29,78,216, .08), transparent 64%);
+}
+
+:where(button, a, [tabindex]):focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+body.no-scroll { overflow: hidden; }
+
+.container {
+  width: min(1240px, 100% - 48px);
+  margin-inline: auto;
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   3. BARRE SUPÉRIEURE
+   ========================================================================== */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 18px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: .92rem;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.back-link:hover { color: var(--primary-strong); }
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: .86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .2s ease, background-color .2s ease, transform .15s ease;
+}
+.theme-toggle:hover { border-color: var(--primary); transform: translateY(-1px); }
+
+/* L'icône affichée dépend du thème actif */
+html[data-theme="light"] .theme-toggle .icon-sun,
+html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+/* ==========================================================================
+   4. EN-TÊTE ÉDITORIAL
+   ========================================================================== */
+
+.blog { padding-block: 38px 96px; }
+
+.blog-head {
+  max-width: 860px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 0;
+  padding: 7px 16px;
+  border: 1px solid rgba(56,189,248, .38);
+  border-radius: 999px;
+  background: rgba(56,189,248, .08);
+  color: var(--primary-strong);
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.blog-title {
+  margin: 20px 0 12px;
+  font-size: clamp(2rem, 5.2vw, 3.45rem);
+  line-height: 1.08;
+  letter-spacing: -.02em;
+}
+
+/* Surlignage derrière le mot en dégradé */
+.highlight {
+  display: inline-block;
+  padding: 0 .16em;
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(250,204,21, .42), rgba(56,189,248, .55));
+}
+
+.gradient-text {
+  background: var(--grad-title);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.blog-sub {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: clamp(.95rem, 1.6vw, 1.05rem);
+}
+
+/* ==========================================================================
+   5. ARTICLE À LA UNE
+   ========================================================================== */
+
+.featured {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 30px;
+  border: 2px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.featured-media {
+  position: relative;
+  min-height: 340px;
+  background: linear-gradient(135deg, #1E40AF, #38BDF8);
+}
+.featured-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.featured-body {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(26px, 4vw, 48px);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin: 0;
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.meta .cat { color: var(--primary-strong); }
+.meta .sep { color: var(--text-muted); }
+.meta .date {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.featured-title {
+  margin: 14px 0 12px;
+  color: var(--primary-strong);
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  line-height: 1.22;
+}
+
+.featured-excerpt {
+  margin: 0 0 26px;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.featured-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+}
+
+.author {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  font-size: .9rem;
+  font-weight: 600;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: .85rem;
+  font-weight: 800;
+}
+
+.read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .55rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(56,189,248, .12);
+  color: var(--primary-strong);
+  font-family: inherit;
+  font-size: .92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .2s ease, transform .15s ease;
+}
+.read-more:hover { background: rgba(56,189,248, .22); transform: translateX(2px); }
+
+/* ==========================================================================
+   6. GRILLE DE CARTES
+   ========================================================================== */
+
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-hover);
+}
+
+.card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(135deg, #1E40AF, #38BDF8);
+}
+.card-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-cat {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--badge-bg);
+  color: var(--primary-strong);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px 20px;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .8rem;
+}
+.card-meta .dot { opacity: .7; }
+.card-meta .card-author { display: inline-flex; align-items: center; gap: .25rem; }
+
+.card-title {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+
+.card-text {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .92rem;
+}
+
+.card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  width: 100%;
+  margin-top: auto;
+  padding: 12px 0 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: none;
+  color: var(--primary-strong);
+  font-family: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: gap .2s ease;
+}
+.card-btn:hover { gap: .7rem; }
+
+/* ==========================================================================
+   7. MODALE D'ARTICLE
+   ========================================================================== */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 4vw, 32px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .24s ease, visibility 0s linear .24s;
+}
+.modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .24s ease;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10,20,36, .72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.modal-panel {
+  position: relative;
+  width: min(680px, 100%);
+  max-height: min(88vh, 820px);
+  overflow-y: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+  transform: translateY(14px) scale(.98);
+  transition: transform .26s cubic-bezier(.2, .7, .2, 1);
+}
+.modal.is-open .modal-panel { transform: none; }
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.modal-close:hover { background: var(--surface-2); border-color: var(--primary); }
+.modal-close svg { width: 18px; height: 18px; }
+
+.modal-media {
+  position: relative;
+  aspect-ratio: 16 / 8;
+  background: linear-gradient(135deg, #1E40AF, #38BDF8);
+}
+.modal-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.modal-body { padding: clamp(20px, 4vw, 32px); }
+
+.modal-body h2 {
+  margin: 10px 0 14px;
+  color: var(--primary-strong);
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  line-height: 1.25;
+}
+
+.modal-content p {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+}
+.modal-content p:last-child { margin-bottom: 0; }
+
+/* ==========================================================================
+   8. RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .featured { grid-template-columns: 1fr; }
+  .featured-media { min-height: 240px; aspect-ratio: 16 / 9; }
+  .articles-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .articles-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .container { width: min(1240px, 100% - 32px); }
+  .blog { padding-block: 24px 64px; }
+  .featured-foot { flex-direction: column; align-items: flex-start; }
+  .read-more { width: 100%; justify-content: center; }
+  .theme-toggle span { display: none; }
+  .theme-toggle { padding: 9px 11px; }
+}
+
+/* ==========================================================================
+   9. MOUVEMENT RÉDUIT
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .modal-panel,
+  .read-more,
+  .card-btn {
+    transition-duration: .01ms;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container topbar">
+  <a class="back-link" href="landing.html">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
+    </svg>
+    Retour à l'accueil
+  </a>
+
+  <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">
+    <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/>
+    </svg>
+    <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="4.2"/>
+      <path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/>
+    </svg>
+    <span id="themeLabel">Thème sombre</span>
+  </button>
+</div>
+
+<main class="container blog">
+
+  <!-- ================= EN-TÊTE ================= -->
+  <header class="blog-head">
+    <p class="eyebrow">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
+      </svg>
+      Notre actualité
+    </p>
+    <h1 class="blog-title">
+      Dernières actualités &amp;
+      <span class="highlight"><span class="gradient-text">engagements</span></span>
+    </h1>
+    <p class="blog-sub">
+      Découvrez les actions de terrain, les engagements et la vie de la campagne.
+    </p>
+  </header>
+
+  <!-- ================= À LA UNE ================= -->
+  <article class="featured" id="featured" aria-label="Article à la une"></article>
+
+  <!-- ================= CARTES ================= -->
+  <div class="articles-grid" id="articlesGrid"></div>
+
+</main>
+
+<!-- ================= MODALE D'ARTICLE ================= -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+
+  <div class="modal-panel">
+    <button class="modal-close" type="button" data-close aria-label="Fermer la fenêtre">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+      </svg>
+    </button>
+
+    <div class="modal-media">
+      <img id="modalImg" src="" alt="">
+    </div>
+
+    <div class="modal-body">
+      <p class="meta">
+        <span class="cat" id="modalCat"></span>
+        <span class="sep" aria-hidden="true">•</span>
+        <span class="date">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/>
+          </svg>
+          <time id="modalDate"></time>
+        </span>
+      </p>
+      <h2 id="modalTitle"></h2>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ========================================================================
+     1. DONNÉES DES ARTICLES
+     Modifier ici les titres, dates, auteurs, images et contenus.
+     ====================================================================== */
+
+  const ARTICLES = [
+    {
+      cat: "Terrain",
+      date: "7 déc. 2026",
+      dateISO: "2026-12-07",
+      author: "Léa M. (à valider)",
+      avatar: "L",
+      title: "Rencontres de quartier : les habitants prennent la parole",
+      excerpt: "Ce week-end, plusieurs rencontres citoyennes ont réuni voisins, commerçants et associations autour d'une question simple : que faut-il améliorer en priorité dans notre quartier ? Retour sur des échanges ouverts et concrets.",
+      image: "images/articles/arti_1.jpg",
+      alt: "Réunion citoyenne en cercle dans une salle de quartier",
+      body: [
+        "Dans la salle polyvalente, des habitants de tous âges se sont installés en cercle, sans estrade ni discours d'ouverture. L'idée était de laisser chacun présenter, en quelques minutes, ce qui compte le plus pour sa rue : l'eau, l'éclairage, l'école, les marchés ou les transports du quotidien.",
+        "Les jeunes ont insisté sur les formations et les premiers emplois, les parents sur la sécurité du chemin de l'école, les commerçantes sur l'accès aux marchés. Chaque contribution a été notée sur un tableau visible de tous, afin que personne ne reparte avec le sentiment de ne pas avoir été entendu.",
+        "Les échanges ont aussi fait émerger des propositions très pratiques : des ateliers de quartier pour réparer plutôt que jeter, des permanences d'information pour les démarches administratives et des temps de nettoyage collectif. Beaucoup ont souligné que les meilleures idées viennent souvent de ceux qui vivent les problèmes au quotidien.",
+        "D'autres rendez-vous sont prévus dans les prochaines semaines, dans des lieux différents et à des horaires adaptés aux familles comme aux actifs. L'objectif reste le même : écouter d'abord, noter les priorités, puis revenir expliquer ce qui peut être fait et dans quel délai, avec honnêteté."
+      ]
+    },
+    {
+      cat: "Environnement",
+      date: "4 déc. 2026",
+      dateISO: "2026-12-04",
+      author: "Sarah D. (à valider)",
+      avatar: "S",
+      title: "Journée de l'environnement : des arbres plantés à Douala",
+      excerpt: "Le 5 juin 2026, des volontaires ont planté des arbres à Douala pour rendre la ville plus verte. Une initiative qui rappelle l'intérêt de la forêt urbaine, de l'eau préservée et d'espaces ombragés pour tous.",
+      image: "images/articles/arti_2.jpg",
+      alt: "Volontaires plantant de jeunes arbres le long d'une rue",
+      body: [
+        "À l'occasion de la Journée mondiale de l'environnement, le 5 juin 2026, une opération de plantation a eu lieu à Douala avec de nombreux volontaires. L'entreprise Orange Cameroun, à l'origine de l'initiative, l'a présentée comme une action parmi d'autres pour rendre les villes plus vertes.",
+        "Selon le bilan à mi-parcours de son programme de reboisement, plus de 540 hectares ont déjà été reboisés et plus de 1,3 million d'arbres plantés. Ces chiffres sont ceux annoncés par l'entreprise ; ils méritent d'être suivis dans la durée, arbre après arbre.",
+        "Un arbre en ville apporte de l'ombre, aide à rafraîchir les rues et protège les sols lors des fortes pluies. Mais il doit être entretenu : arrosage, choix d'espèces adaptées et implication des riverains font la différence entre une plantation symbolique et une vraie forêt urbaine.",
+        "Dans un quartier, tout commence souvent petit : un alignement d'arbres devant l'école, un espace partagé près du marché, un comité de voisins qui s'engage à surveiller les jeunes plants. Ces gestes simples, répétés, construisent un cadre de vie plus agréable pour tous."
+      ]
+    },
+    {
+      cat: "Services publics",
+      date: "1 déc. 2026",
+      dateISO: "2026-12-01",
+      author: "Léa M. (à valider)",
+      avatar: "L",
+      title: "Santé : lancement du Pacte santé 2026 et d'un projet régional",
+      excerpt: "Le 18 novembre 2026, Yaoundé a lancé un projet régional de sécurité sanitaire et l'élaboration du Pacte santé 2026. Pour les habitants, l'enjeu est concret : des soins de proximité plus accessibles et mieux organisés.",
+      image: "images/articles/arti_3.jpg",
+      alt: "Agente de santé accueillant une famille devant un centre de santé",
+      body: [
+        "Selon Cameroon Tribune, le Cameroun a lancé à Yaoundé, le 18 novembre 2026, la mise en œuvre du Projet de sécurité sanitaire en Afrique de l'Ouest et du Centre, phase III, ainsi que le processus d'élaboration du Pacte santé du Cameroun 2026.",
+        "Le projet doit aussi appuyer la formation de 3 000 agents communautaires de santé animale et le séquençage génomique au Laboratoire national vétérinaire, dans une approche « Une seule santé » qui relie santé humaine, santé animale et environnement, selon les informations publiées par le quotidien.",
+        "Au plus près des familles, les agents de santé communautaires polyvalents jouent un rôle clé. Selon l'UNICEF, lors du forum de novembre 2024, 9 932 agents sur 25 000 prévus travaillaient déjà dans 138 des 205 districts sanitaires, soit une couverture de 39,7 %.",
+        "Pour un habitant, cela se traduit par des questions simples : un centre de santé proche, des agents formés, des médicaments disponibles, un accueil respectueux. Un pacte n'a de valeur que s'il est discuté avec les communautés et suivi sur le terrain, village après village et quartier après quartier."
+      ]
+    },
+    {
+      cat: "Éducation",
+      date: "27 nov. 2026",
+      dateISO: "2026-11-27",
+      author: "Sarah D. (à valider)",
+      avatar: "S",
+      title: "Rentrée 2026-2027 : l'école reprend, le calendrier est fixé",
+      excerpt: "La rentrée scolaire 2026-2027 a eu lieu le 7 septembre. Le calendrier publié en août prévoit trois trimestres et une fin d'année fixée au 30 juillet 2027 : de quoi s'organiser en famille.",
+      image: "images/articles/arti_4.jpg",
+      alt: "Élèves entrant dans la cour d'une école le matin",
+      body: [
+        "La rentrée scolaire 2026-2027 a été fixée au lundi 7 septembre 2026. Pour le préscolaire et le primaire, les autorités attendaient environ 6 557 494 élèves, dont 748 689 au préscolaire et 5 808 805 au primaire, selon les chiffres publiés par Cameroon Tribune.",
+        "Un arrêté conjoint des ministres de l'Éducation de base et des Enseignements secondaires, rendu public le 14 août 2026, divise l'année en trois trimestres, avec deux périodes d'interruption des classes. L'année scolaire s'achèvera le 30 juillet 2027. Les examens de l'éducation de base se tiendront entre le 10 mai et le 30 juillet 2027.",
+        "Le Conseil de cabinet du 27 juillet 2026 a mis en avant la sécurisation des établissements et le suivi des cantines scolaires, d'après 237online. Pour les parents, une école sûre, accessible et sans frais illicites est la première condition de la réussite.",
+        "Au niveau d'une commune ou d'un quartier, on peut aider à bien démarrer l'année : soutien scolaire bénévole, collecte de fournitures, associations de parents actives, accueil des enfants déplacés. Une communauté qui s'investit dans son école donne plus de chances à chaque enfant."
+      ]
+    },
+    {
+      cat: "Agriculture",
+      date: "24 nov. 2026",
+      dateISO: "2026-11-24",
+      author: "Léa M. (à valider)",
+      avatar: "L",
+      title: "Premier marché bio de Bangangté : le local à l'honneur",
+      excerpt: "Le 1er août 2026, l'esplanade de l'ancienne mairie de Bangangté a accueilli son tout premier marché biologique, à l'appel du Collectif des producteurs bio du Ndé. Une belle vitrine pour les circuits courts.",
+      image: "images/articles/arti_5.jpg",
+      alt: "Étals de légumes frais lors d'un marché de producteurs",
+      body: [
+        "Le 1er août 2026, de 10 h à 18 h, l'esplanade de l'ancienne mairie de Bangangté a vibré au rythme de la terre. À l'appel du Collectif des producteurs bio du Ndé, ce marché biologique inédit a animé le centre-ville de la ville.",
+        "Selon l'article publié par AllAfrica, le Centre de formation professionnelle en agroécologie y a participé, et des structures de formation et des professionnels de la santé se sont unis aux producteurs. Cette alliance montre qu'agriculture, formation et santé peuvent avancer ensemble au niveau local.",
+        "À l'échelle nationale, il a été décidé le 13 mai 2026 de suspendre les importations de maïs, afin de permettre aux producteurs locaux d'écouler leurs stocks. Cameroon Tribune rapporte qu'en juin, des producteurs ont plaidé pour que l'argent consacré aux importations reste dans le pays.",
+        "Pour les familles, acheter local, c'est souvent manger plus frais et soutenir directement un voisin agriculteur. Marchés de producteurs, paniers hebdomadaires, groupements de vente : les circuits courts se construisent pas à pas, avec des prix lisibles et un dialogue direct entre producteurs et consommateurs."
+      ]
+    },
+    {
+      cat: "Transports",
+      date: "20 nov. 2026",
+      dateISO: "2026-11-20",
+      author: "Sarah D. (à valider)",
+      avatar: "S",
+      title: "BRT de Yaoundé : un corridor relancé pour mieux se déplacer",
+      excerpt: "À Yaoundé, le projet de bus rapide (BRT) est relancé : le corridor Olembé-Ahala est chiffré à 36 milliards FCFA, et Douala a lancé des appels d'offres pour des voiries d'accès.",
+      image: "images/articles/arti_6.jpg",
+      alt: "Piétons et cyclistes sur une avenue arborée",
+      body: [
+        "Selon Camer.be, le projet de bus à haut niveau de service de Yaoundé a été relancé, après des années d'attente. Le coût du corridor Olembé-Ahala est chiffré à 36 milliards de FCFA, et les travaux devaient démarrer en 2026, d'après la même source.",
+        "À Douala, la Communauté urbaine a lancé en octobre 2025 les premiers appels d'offres pour aménager 12,5 kilomètres de voiries d'accès, d'après la même source. Les habitants en attendent surtout des trajets plus rapides, plus sûrs et plus prévisibles, que l'on circule en bus, à moto ou à pied.",
+        "Le défi dépasse les deux grandes villes : AllAfrica note que la mobilité urbaine s'impose comme l'un des principaux enjeux de développement en Afrique centrale, et que les investissements dans les transports de masse restent insuffisants face à l'ampleur des besoins.",
+        "Entre deux grands chantiers, il y a des gestes à portée de quartier : trottoirs dégagés, passages piétons visibles, abris pour les usagers, itinéraires sécurisés vers l'école. La mobilité douce commence souvent par un trajet à pied agréable, et chacun peut proposer des idées pour son quartier."
+      ]
+    },
+    {
+      cat: "Jeunesse",
+      date: "17 nov. 2026",
+      dateISO: "2026-11-17",
+      author: "Léa M. (à valider)",
+      avatar: "L",
+      title: "Jeunesse : 2 000 places en formation aux métiers du numérique",
+      excerpt: "Le MINEFOP a lancé un appel à candidatures pour former 2 000 jeunes aux métiers du numérique, de janvier à mai 2027. Les dossiers sont attendus jusqu'au 15 décembre 2026 : une occasion à saisir.",
+      image: "images/articles/arti_7.jpg",
+      alt: "Jeunes en formation numérique devant des ordinateurs portables",
+      body: [
+        "Un communiqué daté du 16 novembre 2026 annonce un appel à candidatures du ministère de l'Emploi et de la Formation professionnelle pour recruter, former et accompagner vers l'emploi 2 000 jeunes Camerounais dans les métiers du numérique, d'après le site Cameroon Desks.",
+        "La formation, certifiante, se déroulera de janvier à mai 2027. Les apprenants qui remplissent les exigences passeront un examen national qui leur délivrera une certification, puis un accompagnement vers l'insertion professionnelle est prévu. La date limite de dépôt des candidatures est fixée au 15 décembre 2026.",
+        "Le sujet touche une large part de la population : selon la Banque mondiale, les 18-35 ans représentent 57 % de la population active du Cameroun, mais beaucoup peinent à accéder à l'emploi. Les formations pratiques, proches du marché du travail, sont donc très attendues.",
+        "Une précaution utile : ne jamais payer pour obtenir un emploi ou un stage, rappelle la source consultée. Pour candidater, mieux vaut passer par les sites officiels du ministère. Et si vous connaissez un jeune intéressé, partagez l'information : une bonne nouvelle circule mieux quand on la transmet."
+      ]
+    }
+  ];
+
+  /* Icônes réutilisées dans les cartes */
+  const ICON_CAL = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>';
+  const ICON_USER = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+  const ICON_ARROW = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+
+  /* ========================================================================
+     2. RENDU DE LA PAGE
+     ====================================================================== */
+
+  function creerImage(article) {
+    const img = document.createElement('img');
+    img.src = article.image;
+    img.alt = article.alt;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    return img;
+  }
+
+  /** Article à la une (premier de la liste). */
+  function rendreUne(article, index) {
+    const el = document.getElementById('featured');
+
+    el.innerHTML =
+      '<div class="featured-media"></div>' +
+      '<div class="featured-body">' +
+        '<p class="meta">' +
+          '<span class="cat"></span>' +
+          '<span class="sep" aria-hidden="true">•</span>' +
+          '<span class="date">' + ICON_CAL + '<time></time></span>' +
+        '</p>' +
+        '<h2 class="featured-title"></h2>' +
+        '<p class="featured-excerpt"></p>' +
+        '<div class="featured-foot">' +
+          '<span class="author"><span class="avatar" aria-hidden="true"></span><span class="author-name"></span></span>' +
+          '<button class="read-more" type="button">Lire la suite ' + ICON_ARROW + '</button>' +
+        '</div>' +
+      '</div>';
+
+    el.querySelector('.featured-media').appendChild(creerImage(article));
+    el.querySelector('.cat').textContent = article.cat;
+
+    const time = el.querySelector('time');
+    time.dateTime = article.dateISO;
+    time.textContent = article.date;
+
+    el.querySelector('.featured-title').textContent = article.title;
+    el.querySelector('.featured-excerpt').textContent = article.excerpt;
+    el.querySelector('.avatar').textContent = article.avatar;
+    el.querySelector('.author-name').textContent = article.author;
+    el.querySelector('.read-more').addEventListener('click', function () { ouvrirModale(index); });
+  }
+
+  /** Carte d'article de la grille. */
+  function rendreCarte(article, index) {
+    const carte = document.createElement('article');
+    carte.className = 'card';
+
+    carte.innerHTML =
+      '<div class="card-media"><span class="card-cat"></span></div>' +
+      '<div class="card-body">' +
+        '<p class="card-meta">' +
+          ICON_CAL + '<time></time>' +
+          '<span class="dot" aria-hidden="true">•</span>' +
+          ICON_USER + '<span class="card-author"></span>' +
+        '</p>' +
+        '<h3 class="card-title"></h3>' +
+        '<p class="card-text"></p>' +
+        '<button class="card-btn" type="button">Lire l\'article ' + ICON_ARROW + '</button>' +
+      '</div>';
+
+    carte.querySelector('.card-media').appendChild(creerImage(article));
+    carte.querySelector('.card-cat').textContent = article.cat;
+
+    const time = carte.querySelector('time');
+    time.dateTime = article.dateISO;
+    time.textContent = article.date;
+
+    carte.querySelector('.card-author').textContent = article.author;
+    carte.querySelector('.card-title').textContent = article.title;
+    carte.querySelector('.card-text').textContent = article.excerpt;
+    carte.querySelector('.card-btn').addEventListener('click', function () { ouvrirModale(index); });
+
+    document.getElementById('articlesGrid').appendChild(carte);
+  }
+
+  rendreUne(ARTICLES[0], 0);
+  ARTICLES.slice(1).forEach(function (article, i) { rendreCarte(article, i + 1); });
+
+  /* ========================================================================
+     3. MODALE D'ARTICLE (Échap, clic sur le fond, focus piégé puis restauré)
+     ====================================================================== */
+
+  const modal        = document.getElementById('modal');
+  const modalImg     = document.getElementById('modalImg');
+  const modalCat     = document.getElementById('modalCat');
+  const modalDate    = document.getElementById('modalDate');
+  const modalTitre   = document.getElementById('modalTitle');
+  const modalContenu = document.getElementById('modalContent');
+  const modalFermer  = modal.querySelector('.modal-close');
+
+  let modaleOuverte  = false;
+  let focusPrecedent = null;
+
+  /** Compense la disparition de la barre de défilement à l'ouverture. */
+  function bloquerDefilement() {
+    const largeurBarre = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.paddingRight = largeurBarre > 0 ? largeurBarre + 'px' : '';
+    document.body.classList.add('no-scroll');
+  }
+
+  function debloquerDefilement() {
+    document.body.classList.remove('no-scroll');
+    document.body.style.paddingRight = '';
+  }
+
+  function ouvrirModale(index) {
+    const article = ARTICLES[index];
+
+    modalImg.src = article.image;
+    modalImg.alt = article.alt;
+    modalCat.textContent = article.cat;
+    modalDate.dateTime = article.dateISO;
+    modalDate.textContent = article.date;
+    modalTitre.textContent = article.title;
+
+    // Remplissage du contenu en toute sécurité (textContent)
+    modalContenu.innerHTML = '';
+    article.body.forEach(function (texte) {
+      const p = document.createElement('p');
+      p.textContent = texte;
+      modalContenu.appendChild(p);
+    });
+
+    focusPrecedent = document.activeElement;
+    modaleOuverte = true;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    bloquerDefilement();
+
+    // La modale devient visible au prochain rafraîchissement de style :
+    // on retente le focus tant qu'il n'a pas été appliqué.
+    let tries = 0;
+    (function focusDialog() {
+      if (!modaleOuverte || tries++ > 10) return;
+      modalFermer.focus();
+      if (document.activeElement !== modalFermer) requestAnimationFrame(focusDialog);
+    })();
+  }
+
+  function fermerModale() {
+    if (!modaleOuverte) return;
+
+    modaleOuverte = false;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    debloquerDefilement();
+
+    if (focusPrecedent && typeof focusPrecedent.focus === 'function') {
+      focusPrecedent.focus();
+    }
+  }
+
+  modal.addEventListener('click', function (e) {
+    if (e.target.closest('[data-close]')) fermerModale();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!modaleOuverte) return;
+
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      fermerModale();
+      return;
+    }
+    if (e.key !== 'Tab') return;
+
+    // Piège à focus : la tabulation boucle dans la modale.
+    const focusables = Array.prototype.slice.call(
+      modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    );
+    if (!focusables.length) return;
+    const premier = focusables[0];
+    const dernier = focusables[focusables.length - 1];
+    const actif = document.activeElement;
+
+    if (e.shiftKey && (actif === premier || !modal.contains(actif))) {
+      e.preventDefault();
+      dernier.focus();
+    } else if (!e.shiftKey && (actif === dernier || !modal.contains(actif))) {
+      e.preventDefault();
+      premier.focus();
+    }
+  });
+
+  /* ========================================================================
+     4. BASCULE CLAIR / SOMBRE (clé "theme" partagée avec la landing)
+     ====================================================================== */
+
+  const racine     = document.documentElement;
+  const boutonTheme = document.getElementById('themeToggle');
+  const libelleTheme = document.getElementById('themeLabel');
+
+  function appliquerTheme(theme, memoriser) {
+    const sombre = theme === 'dark';
+
+    racine.setAttribute('data-theme', sombre ? 'dark' : 'light');
+    libelleTheme.textContent = sombre ? 'Thème clair' : 'Thème sombre';
+    boutonTheme.setAttribute('aria-pressed', String(sombre));
+    boutonTheme.setAttribute('aria-label', sombre ? 'Activer le thème clair' : 'Activer le thème sombre');
+
+    if (memoriser) {
+      try { localStorage.setItem('theme', sombre ? 'dark' : 'light'); } catch (err) {}
+    }
+  }
+
+  let themeInitial = 'light';
+  try { themeInitial = localStorage.getItem('theme') || 'light'; } catch (err) {}
+  appliquerTheme(themeInitial === 'dark' ? 'dark' : 'light', false);
+
+  boutonTheme.addEventListener('click', function () {
+    appliquerTheme(racine.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+  });
+
+})();
+</script>
+
+</body>
+</html>

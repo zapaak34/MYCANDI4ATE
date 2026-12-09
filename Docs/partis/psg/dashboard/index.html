@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard campagne — Législatives &amp; Municipales 2027 · Douala 5e — MYCANDIDATE</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzBmMjIxNyIvPjx0ZXh0IHg9IjE2IiB5PSIyMiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNjMmRkNmMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkQ1PC90ZXh0Pjwvc3ZnPg==" />
+
+  <!-- Restauration du thème avant le premier rendu (évite le flash clair) -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("adm-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        if (localStorage.getItem("adm-sb") === "collapsed") document.documentElement.classList.add("sb-collapsed");
+      } catch (e) { /* stockage indisponible */ }
+    })();
+  </script>
+
+  <!-- Graphiques (page Accueil) + carte (page Circonscription) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- =========================================================
+       HEADER / NAVBAR
+       ========================================================= -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Afficher ou réduire la navigation" aria-controls="sidebar" aria-expanded="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+
+      <a class="brand" href="#/accueil/dashboard" aria-label="Douala 5e — accueil">
+        <span class="brand-mark" aria-hidden="true">D5</span>
+        <span class="brand-name">Douala 5e</span>
+      </a>
+
+      <!-- Recherche globale -->
+      <form class="search-bar" id="search-form" role="search" aria-label="Rechercher un participant">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+        </svg>
+        <input id="search-input" type="search" autocomplete="off" placeholder="Rechercher un participant (nom, email, quartier)…" aria-label="Rechercher un participant">
+        <button type="button" class="search-clear" id="search-clear" aria-label="Effacer la recherche">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </form>
+
+      <nav class="header-actions" aria-label="Actions du dashboard">
+
+        <button type="button" class="icon-btn search-toggle" id="search-toggle" aria-expanded="false" aria-label="Ouvrir la recherche de participants">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+          </svg>
+        </button>
+
+        <!-- Notifications -->
+        <button type="button" class="icon-btn" id="notif-btn" aria-label="Notifications — 3 non lues">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/>
+          </svg>
+          <span class="badge" aria-hidden="true">3</span>
+        </button>
+
+        <!-- Bascule thème -->
+        <button type="button" class="icon-btn theme-btn" id="theme-btn" aria-label="Basculer entre thème sombre et clair">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+        </button>
+
+        <!-- Avatar + menu (clic et survol) -->
+        <div class="avatar-wrap" id="avatar-wrap">
+          <button type="button" class="avatar-btn" id="avatar-btn" aria-haspopup="true" aria-expanded="false" aria-controls="avatar-menu" aria-label="Ouvrir le menu du compte">
+            AD<span class="avatar-dot" aria-hidden="true"></span>
+          </button>
+          <div class="avatar-menu" id="avatar-menu" role="menu" aria-labelledby="avatar-btn">
+            <div class="avatar-menu-card">
+              <div class="menu-head">
+                <span class="avatar-btn" aria-hidden="true">AD</span>
+                <div>
+                  <div class="menu-name">Henri Mbarga</div>
+                  <div class="menu-role">Superadmin — DLA 5e</div>
+                </div>
+              </div>
+              <div class="menu-sep" role="separator"></div>
+              <a class="menu-item" role="menuitem" href="#/profil">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+                <span>Mon profil</span>
+              </a>
+              <a class="menu-item" role="menuitem" href="#/profil">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h0a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55h0a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v0a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg>
+                <span>Paramètres</span>
+              </a>
+              <div class="menu-sep" role="separator"></div>
+              <button type="button" class="menu-item danger" role="menuitem" id="logout-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+                <span>Déconnexion</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- Scrim mobile -->
+  <div class="scrim" id="scrim"></div>
+
+  <!-- =========================================================
+       SIDEBAR (ordre : Accueil · Landing · Participants ·
+       Événements · Actions terrain · Mon profil)
+       ========================================================= -->
+  <aside class="side" id="sidebar" aria-label="Navigation principale">
+
+    <div class="side-brand">
+      <div class="side-mark" aria-hidden="true">D5</div>
+      <div class="side-brand-txt">
+        <strong>Douala 5<sup>e</sup></strong>
+        <small>Législatives &amp; Municipales 2027</small>
+      </div>
+    </div>
+
+    <nav class="side-nav" id="sideNav">
+      <div class="side-caption">Navigation</div>
+
+      <!-- Accueil -->
+      <div class="side-group open" data-group="accueil">
+        <button type="button" class="side-link" aria-expanded="true" aria-controls="sub-accueil">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+          <span class="label">Accueil</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+        </button>
+        <div class="side-sub" id="sub-accueil">
+          <div>
+            <a class="side-link active" href="#/accueil/dashboard" data-route="accueil/dashboard"><span class="label">Tableau de bord</span></a>
+            <a class="side-link" href="#/accueil/circonscription" data-route="accueil/circonscription"><span class="label">Circonscription</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Landing -->
+      <div class="side-group open" data-group="landing">
+        <button type="button" class="side-link" aria-expanded="true" aria-controls="sub-landing">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span class="label">Landing</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+        </button>
+        <div class="side-sub" id="sub-landing">
+          <div>
+            <a class="side-link" href="#/landing/hero" data-route="landing/hero"><span class="label">Hero</span></a>
+            <a class="side-link" href="#/landing/candidat" data-route="landing/candidat"><span class="label">Candidat</span></a>
+            <a class="side-link" href="#/landing/programme" data-route="landing/programme"><span class="label">Programme</span></a>
+            <a class="side-link" href="#/landing/actualite" data-route="landing/actualite"><span class="label">Actualité</span></a>
+            <a class="side-link" href="#/landing/galerie" data-route="landing/galerie"><span class="label">Galerie</span></a>
+            <a class="side-link" href="#/landing/participer" data-route="landing/participer"><span class="label">Participer</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Participants -->
+      <div class="side-group open" data-group="participants">
+        <button type="button" class="side-link" aria-expanded="true" aria-controls="sub-participants">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><path d="M16.2 5.4a3 3 0 0 1 0 5.6"/><path d="M18.5 20c0-2.5-.9-4.2-2.3-5.2"/></svg>
+          <span class="label">Participants</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+        </button>
+        <div class="side-sub" id="sub-participants">
+          <div>
+            <a class="side-link" href="#/participants/participants" data-route="participants/participants"><span class="label">Participants</span><span class="count" id="count-participants">0</span></a>
+            <a class="side-link" href="#/participants/donateurs" data-route="participants/donateurs"><span class="label">Donateurs</span><span class="count" id="count-donateurs">0</span></a>
+            <a class="side-link" href="#/participants/archives" data-route="participants/archives"><span class="label">Archives</span><span class="count" id="count-archives">0</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Événements & agenda -->
+      <div class="side-group open" data-group="evenements">
+        <button type="button" class="side-link" aria-expanded="true" aria-controls="sub-evenements">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+          <span class="label">Événements</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+        </button>
+        <div class="side-sub" id="sub-evenements">
+          <div>
+            <a class="side-link" href="#/evenements/events" data-route="evenements/events"><span class="label">Événements</span></a>
+            <a class="side-link" href="#/evenements/agenda" data-route="evenements/agenda"><span class="label">Agenda de campagne</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions terrain -->
+      <div class="side-group open" data-group="actions">
+        <button type="button" class="side-link" aria-expanded="true" aria-controls="sub-actions">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+          <span class="label">Actions terrain</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+        </button>
+        <div class="side-sub" id="sub-actions">
+          <div>
+            <a class="side-link" href="#/actions/all" data-route="actions/all"><span class="label">Toutes les tâches</span></a>
+            <a class="side-link" href="#/actions/ui" data-route="actions/ui"><span class="label">Urgent &amp; important</span></a>
+            <a class="side-link" href="#/actions/ni" data-route="actions/ni"><span class="label">Pas urgent &amp; important</span></a>
+            <a class="side-link" href="#/actions/un" data-route="actions/un"><span class="label">Urgent &amp; pas important</span></a>
+            <a class="side-link" href="#/actions/nn" data-route="actions/nn"><span class="label">Pas urgent &amp; pas important</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-caption">Compte</div>
+      <a class="side-link" href="#/profil" data-route="profil">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+        <span class="label">Mon profil</span>
+      </a>
+    </nav>
+
+    <div class="side-foot">
+      <button type="button" class="side-link" id="toggleSidebar" title="Réduire / étendre" aria-label="Réduire ou étendre la navigation">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        <span class="label">Réduire</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       ZONE PRINCIPALE : une section par vue
+       ========================================================= -->
+  <main class="main-wrap" id="mainWrap">
+
+    <!-- ===================== ACCUEIL ===================== -->
+    <section class="view" id="view-accueil" data-view="accueil" hidden>
+
+      <!-- Sous-page : Tableau de bord -->
+      <section class="page dashboard active" id="page-dashboard">
+        <h1 class="title page-title">Tableau de bord</h1>
+        <p class="page-sub">Législatives et Municipales 2027 — Douala 5e</p>
+        <div class="tricolor" aria-hidden="true"></div>
+
+        <div class="stats-row" id="statsRow"></div>
+
+        <div class="tricolor" aria-hidden="true" style="margin-top:22px"></div>
+
+        <div class="charts-wrap">
+          <div class="panel">
+            <h3>Évolution</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:10px">
+              <div class="seg" id="segCat">
+                <button data-cat="web" class="active">Web</button>
+                <button data-cat="social">Social</button>
+                <button data-cat="stats">Stats</button>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="autoPlay" />
+                <span>Défilement auto (4,5 s)</span>
+              </label>
+              <button class="icon-btn" id="nextBtn" title="Suivant" aria-label="Suivant">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
+              </button>
+            </div>
+            <div class="legend" id="legend"></div>
+            <div class="chart-box" style="margin-top:10px">
+              <canvas id="lineChart" role="img" aria-label="Graphique d'évolution des statistiques" aria-describedby="lineChartData"></canvas>
+            </div>
+          </div>
+
+          <div class="right-stack">
+            <div class="panel">
+              <h3>Répartition</h3>
+              <div class="chart-box"><canvas id="pieChart" role="img" aria-label="Graphique de répartition des statistiques" aria-describedby="pieChartData"></canvas></div>
+            </div>
+            <div class="panel">
+              <h3>Comparaison</h3>
+              <div class="chart-box"><canvas id="barChart" role="img" aria-label="Graphique de comparaison des statistiques" aria-describedby="barChartData"></canvas></div>
+            </div>
+          </div>
+        </div>
+        <div class="app-sr-only" id="lineChartData" aria-live="polite"></div>
+        <div class="app-sr-only" id="pieChartData" aria-live="polite"></div>
+        <div class="app-sr-only" id="barChartData" aria-live="polite"></div>
+      </section>
+
+      <!-- Sous-page : Circonscription -->
+      <section class="page circonscription" id="page-circonscription">
+        <h1 class="title page-title">Circonscription</h1>
+        <p class="page-sub">Législatives et Municipales 2027 — Douala 5e</p>
+        <div class="tricolor" aria-hidden="true"></div>
+
+        <h2 class="eyebrow">Chiffres-clés</h2>
+
+        <div class="keys">
+          <div class="block">
+            <h2>Électorat</h2>
+            <ul>
+              <li><span>Inscrits</span><b>1 000 000</b></li>
+              <li><span>Électeurs</span><b>300 000</b></li>
+              <li><span>Bureaux de vote</span><b>5 000</b></li>
+              <li><span>Partis–candidats <span class="sub">(total 5)</span></span><b>RDPC, PCRN, SDF, MRC, PSG</b></li>
+            </ul>
+          </div>
+          <div class="block">
+            <h2>Sociologie &amp; historique</h2>
+            <ul>
+              <li><span>Sociologie</span><b>Douala 26 % · Bassa 18 % · Bamiléké 11 %</b></li>
+              <li><span>Habitants</span><b>500 000</b></li>
+              <li><span>Votants Législatives 2020</span><b>RDPC 5 000 · SDF 3 000 · PCRN 1 500</b></li>
+            </ul>
+          </div>
+        </div>
+        <div class="source">source: MINAT, ELECAM</div>
+
+        <div class="tricolor" aria-hidden="true"></div>
+
+        <div class="map-wrap">
+          <div class="map-panel">
+            <div id="map" role="region" aria-label="Carte des quartiers, événements et agenda de campagne du Douala 5e" aria-describedby="mapData"></div>
+            <div class="map-legend">
+              <span><span class="dot" style="background:#15803D"></span>Événements</span>
+              <span><span class="dot" style="background:#EAB308"></span>Agenda de campagne</span>
+              <span style="color:var(--text-muted);font-size:11px">(polygones de démonstration — contours approximatifs)</span>
+            </div>
+            <div class="app-sr-only" id="mapData"></div>
+          </div>
+          <div class="qlist" id="qlist">
+            <h3>Quartiers — Douala 5e</h3>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================== LANDING ===================== -->
+    <section class="view" id="view-landing" data-view="landing" hidden>
+      <div class="content" id="landingContent"></div>
+
+      <div class="modal-backdrop" id="landingModalBackdrop" role="dialog" aria-modal="true" aria-label="Éditeur de contenu de la landing">
+        <div class="modal" id="landingModal"></div>
+      </div>
+    </section>
+
+    <!-- ===================== PARTICIPANTS ===================== -->
+    <section class="view" id="view-liste" data-view="liste" hidden>
+      <!-- Sprite d'icônes de la liste -->
+      <svg style="display:none" aria-hidden="true">
+        <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><path d="M16.2 5.4a3 3 0 010 5.6"/><path d="M18.5 20c0-2.5-.9-4.2-2.3-5.2"/></symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9a4 4 0 017-2.6A4 4 0 0119 11c0 4.6-7 9-7 9z"/></symbol>
+        <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 001 1h12a1 1 0 001-1V8"/><path d="M10 12h4"/></symbol>
+        <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+        <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></symbol>
+        <symbol id="i-restore" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.4-5.7"/><path d="M20 4v4h-4"/></symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      </svg>
+
+      <div class="content" id="listeContent">
+        <section class="stats" id="stats" aria-label="Indicateurs"></section>
+        <div id="tablesHost"></div>
+      </div>
+
+      <!-- Modale formulaire partagée par les 3 tables -->
+      <div class="modal-backdrop" id="listeModalScrim" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="listeModalTitle">
+          <div class="modal-head">
+            <h2 id="listeModalTitle">Enregistrement</h2>
+            <button class="icon-btn" id="listeModalClose" aria-label="Fermer"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+          </div>
+          <form id="recordForm">
+            <div class="form-grid" id="formFields"></div>
+            <div class="modal-actions">
+              <button type="button" class="btn" id="listeModalCancel">Annuler</button>
+              <button type="submit" class="btn btn-primary">Enregistrer</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="toast" id="listeToast" hidden role="status" aria-live="polite">
+        <span id="listeToastMsg"></span><button id="listeToastAction" hidden>Annuler</button>
+      </div>
+    </section>
+
+    <!-- ===================== ÉVÉNEMENTS & AGENDA ===================== -->
+    <section class="view" id="view-events" data-view="evenements" hidden>
+      <div class="content" id="eventsContent">
+
+        <section class="page-head">
+          <div>
+            <h2 class="page-title page-title--grad">Événements &amp; agenda</h2>
+            <p class="page-sub">Pilotez les événements culturels, artistiques, sportifs et économiques ainsi que l'agenda de campagne du territoire.</p>
+          </div>
+        </section>
+
+        <section class="stats" aria-label="Indicateurs événements">
+          <div class="stat"><span class="stat-num" id="statEvents">0</span><span class="stat-lbl">Événements</span></div>
+          <div class="stat"><span class="stat-num" id="statAgenda">0</span><span class="stat-lbl">Agenda</span></div>
+        </section>
+
+        <div class="columns">
+          <section class="panel" id="panel-events" aria-labelledby="eventsTitle">
+            <header class="panel-head">
+              <h3 id="eventsTitle">Événements</h3>
+              <span class="badge" aria-hidden="true"><span id="eventsCount">0</span></span>
+              <button type="button" class="btn btn-primary btn-sm" data-add="events">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                Ajouter
+              </button>
+            </header>
+            <ul class="list" id="eventsList"></ul>
+          </section>
+
+          <section class="panel" id="panel-agenda" aria-labelledby="agendaTitle">
+            <header class="panel-head">
+              <h3 id="agendaTitle">Agenda</h3>
+              <span class="badge" aria-hidden="true"><span id="agendaCount">0</span></span>
+              <button type="button" class="btn btn-primary btn-sm" data-add="agenda">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                Ajouter
+              </button>
+            </header>
+            <ul class="list" id="agendaList"></ul>
+          </section>
+        </div>
+      </div>
+
+      <!-- Modale ajout / modification -->
+      <div class="modal-backdrop" id="eventsModal" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="eventsModalTitle">
+          <div class="modal-head">
+            <h2 id="eventsModalTitle">Ajouter</h2>
+            <button type="button" class="icon-btn" data-close aria-label="Fermer la fenêtre">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+          <form id="itemForm">
+            <div class="form-grid">
+              <div class="field"><label for="f-date">Date</label><input id="f-date" name="date" type="date" required></div>
+              <div class="field"><label for="f-heure">Heure</label><input id="f-heure" name="heure" type="time"></div>
+              <div class="field"><label for="f-lieu">Lieu</label><input id="f-lieu" name="lieu" type="text" maxlength="80" placeholder="Ex. Espace culturel Akwa"></div>
+              <div class="field"><label for="f-quartier">Quartier</label><input id="f-quartier" name="quartier" type="text" maxlength="60" placeholder="Ex. Akwa"></div>
+              <div class="field field-full"><label for="f-intitule">Intitulé</label><input id="f-intitule" name="intitule" type="text" maxlength="120" required placeholder="Ex. Meeting de mi-parcours"></div>
+            </div>
+            <div class="modal-actions">
+              <button type="button" class="btn btn-ghost" data-close>Annuler</button>
+              <button type="submit" class="btn btn-primary">Enregistrer</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ACTIONS TERRAIN ===================== -->
+    <section class="view" id="view-actions" data-view="actions" hidden>
+
+      <svg style="display:none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="ai-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+        <symbol id="ai-edit" viewBox="0 0 24 24"><path d="M4 20h4L18 10l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></symbol>
+        <symbol id="ai-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+      </svg>
+
+      <section class="page-head">
+        <div>
+          <h2 class="page-title">Actions terrain</h2>
+          <p class="page-sub">Réunions, meetings, colloques et visites menés dans chaque quartier de Douala 5<sup>e</sup>, classés selon la matrice d'Eisenhower.</p>
+        </div>
+        <button id="actionsAdd" class="btn btn-primary" type="button">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Nouvelle tâche</span>
+        </button>
+      </section>
+
+      <section class="stats" aria-label="Indicateurs de campagne">
+        <div class="stat"><span class="stat-num" id="statTotal">0</span><span class="stat-lbl">Tâches</span></div>
+        <div class="stat"><span class="stat-num" id="statDone">0</span><span class="stat-lbl">Accomplies</span></div>
+        <div class="stat"><span class="stat-num" id="statRest">0</span><span class="stat-lbl">Restantes</span></div>
+        <div class="stat"><span class="stat-num" id="statUrgent">0</span><span class="stat-lbl">Urgentes</span></div>
+      </section>
+
+      <div class="support">
+        <strong>Rappel :</strong>
+        <span>traitez d'abord « Urgent &amp; important », planifiez « Pas urgent &amp; important », déléguez « Urgent &amp; pas important » et gardez « Pas urgent &amp; pas important » pour la fin de campagne.</span>
+      </div>
+
+      <section class="toolbar" aria-label="Filtres et actions du tableau">
+        <div class="search">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+          <input id="search" type="search" placeholder="Rechercher une tâche, un responsable…" aria-label="Rechercher une tâche">
+        </div>
+        <div class="chips" role="group" aria-label="Filtrer par quadrant d'Eisenhower">
+          <button class="chip is-active" type="button" data-quadrant-filter="all" aria-pressed="true">Toutes</button>
+          <button class="chip" type="button" data-quadrant-filter="ui" aria-pressed="false"><span class="dot dot-ui"></span>Urgent &amp; important</button>
+          <button class="chip" type="button" data-quadrant-filter="ni" aria-pressed="false"><span class="dot dot-ni"></span>Pas urgent &amp; important</button>
+          <button class="chip" type="button" data-quadrant-filter="un" aria-pressed="false"><span class="dot dot-un"></span>Urgent &amp; pas important</button>
+          <button class="chip" type="button" data-quadrant-filter="nn" aria-pressed="false"><span class="dot dot-nn"></span>Pas urgent &amp; pas important</button>
+        </div>
+      </section>
+
+      <section id="board" class="board" aria-label="Tableau des tâches par quartier"></section>
+
+      <!-- Modale ajout / modification -->
+      <div class="modal-backdrop" id="actionsModal" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="actionsModalTitle">
+          <h2 id="actionsModalTitle">Nouvelle tâche</h2>
+          <form id="taskForm" novalidate>
+            <label class="field"><span>Titre de la tâche</span><input type="text" name="titre" required maxlength="120" placeholder="Ex. Meeting populaire au carrefour…"></label>
+            <div class="field-row">
+              <label class="field"><span>Quartier</span><select name="quartierId"></select></label>
+              <label class="field"><span>Quadrant (Eisenhower)</span><select name="quadrant"></select></label>
+            </div>
+            <div class="field-row">
+              <label class="field"><span>Type d'action</span><select name="type"></select></label>
+              <label class="field"><span>Date</span><input type="date" name="date"></label>
+            </div>
+            <label class="field"><span>Responsable</span><input type="text" name="responsable" maxlength="80" placeholder="Ex. Commission jeunesse"></label>
+            <div class="modal-actions">
+              <button type="button" class="btn" data-close="1">Annuler</button>
+              <button type="submit" class="btn btn-primary">Enregistrer</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div id="actionsToast" class="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- ===================== AJOUTE PROFIL ===================== -->
+    <section class="view" id="view-profil" data-view="profil" hidden>
+      <div class="profil">
+        <div class="page-head">
+          <div>
+            <h2 class="page-title">Mon profil administrateur</h2>
+            <p class="page-sub">Informations du compte connecté, mot de passe et code PIN de sécurité.</p>
+          </div>
+        </div>
+
+        <div class="profil-grid">
+          <!-- Carte identité -->
+          <div class="pcard">
+            <div class="pcard-id">
+              <div class="pavatar" id="profilAvatar">HM</div>
+              <div>
+                <div class="pname" id="profilNom">—</div>
+                <div class="prole" id="profilRole">—</div>
+                <span class="pstate" id="profilEtat">Compte actif</span>
+              </div>
+            </div>
+            <dl class="pinfo" id="profilInfo"></dl>
+          </div>
+
+          <!-- Mot de passe -->
+          <form class="pcard" id="pwdForm" novalidate>
+            <h3>Modifier le mot de passe</h3>
+            <label class="field"><span>Mot de passe actuel</span>
+              <input type="password" name="current" autocomplete="current-password" required placeholder="••••••••">
+            </label>
+            <label class="field"><span>Nouveau mot de passe</span>
+              <input type="password" name="next" id="pwdNext" autocomplete="new-password" minlength="8" required placeholder="8 caractères minimum">
+            </label>
+            <div class="pstrength" aria-hidden="true"><span id="pstrengthBar"></span></div>
+            <div class="phelp" id="pstrengthTxt">Force : —</div>
+            <label class="field"><span>Confirmer le nouveau mot de passe</span>
+              <input type="password" name="confirm" autocomplete="new-password" required placeholder="Retapez le mot de passe">
+            </label>
+            <div class="pactions">
+              <button type="reset" class="btn">Annuler</button>
+              <button type="submit" class="btn btn-primary">Enregistrer</button>
+            </div>
+            <p class="pmsg" id="pwdMsg" hidden></p>
+          </form>
+
+          <!-- Code PIN -->
+          <form class="pcard" id="pinForm" novalidate>
+            <h3>Paramétrer le code PIN</h3>
+            <p class="phelp">Le PIN sécurise les actions sensibles. 4 à 6 chiffres.</p>
+            <label class="field"><span>Nouveau PIN</span>
+              <input type="password" name="pin" id="pinInput" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" required placeholder="••••">
+            </label>
+            <label class="field"><span>Confirmer le PIN</span>
+              <input type="password" name="pinConfirm" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" required placeholder="••••">
+            </label>
+            <label class="pcheck"><input type="checkbox" id="pinShow"> Afficher les chiffres</label>
+            <div class="pactions">
+              <button type="reset" class="btn">Annuler</button>
+              <button type="submit" class="btn btn-primary">Paramétrer le PIN</button>
+            </div>
+            <p class="pmsg" id="pinMsg" hidden></p>
+          </form>
+
+          <!-- Sécurité / sessions -->
+          <div class="pcard">
+            <h3>Sécurité du compte</h3>
+            <ul class="psecurity" id="psecurity"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="app-confirm-backdrop" id="appConfirmBackdrop" role="dialog" aria-modal="true" aria-labelledby="appConfirmTitle" aria-describedby="appConfirmMsg">
+    <div class="app-confirm">
+      <h3 id="appConfirmTitle">Confirmer la suppression</h3>
+      <p id="appConfirmMsg"></p>
+      <div class="app-confirm-actions">
+        <button type="button" class="btn" id="appConfirmCancel">Annuler</button>
+        <button type="button" class="btn danger" id="appConfirmOk">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-toast" id="appToast" role="status" aria-live="polite" hidden>
+    <span id="appToastMsg"></span>
+    <button type="button" id="appToastUndo" hidden>Annuler</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

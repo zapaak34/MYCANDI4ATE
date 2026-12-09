@@ -1,0 +1,253 @@
+{
+  "s1": {
+    "badge": "Votre candidate",
+    "title": "Une candidate **de proximité**, à votre écoute.",
+    "lead": "Prénom Nom s'engage pour une commune plus proche de ses habitants : écouter, décider avec vous et rendre des comptes. Découvrez son parcours, ses engagements et son équipe.",
+    "cta1": {
+      "label": "Découvrir son parcours",
+      "href": "#candidat"
+    },
+    "cta2": {
+      "label": "Voir le programme",
+      "href": "#programme"
+    },
+    "stats": [
+      {
+        "value": "45",
+        "label": "propositions"
+      },
+      {
+        "value": "38",
+        "label": "quartiers"
+      },
+      {
+        "value": "120+",
+        "label": "rencontres"
+      }
+    ],
+    "cardA": {
+      "label": "Candidate",
+      "value": "Prénom Nom",
+      "icon": "badge-check"
+    },
+    "cardB": {
+      "label": "Circonscription",
+      "value": "À renseigner",
+      "icon": "map-pin"
+    },
+    "images": {
+      "background": "Soft flat vector illustration background, warm cream (#FFF8F1) to pale green gradient, abstract simplified skyline of a Central African neighbourhood with rounded rooftops and trees in light green and soft yellow shapes, decorative elements placed in the right third, left side calm, empty and low contrast for text overlay, minimal clean shapes, 1920x1200, no text, no logo, no flag, no person, no watermark",
+      "deck": "Flat vector illustration, portrait 4:5, a woman seen from the waist up, faceless (smooth blank face without eyes, nose or mouth), short dark hair, dark green blazer with subtle texture, yellow silk neckerchief, small red pin on the lapel, small gold earrings, arms crossed in a confident pose, front view, figure centered and occupying about 60% of the width, cropped at the waist with a clean soft edge, plain very light cream background (#FFF8F1), bottom left and bottom right corners empty, clean minimal professional style, limited palette of deep green, yellow, red and white, 860x1075, no text, no logo, no vertical line, no frame, no watermark"
+    }
+  },
+  "s2": {
+    "badge": "Notre vision commune",
+    "title": "Une commune qui **avance ensemble**, avec chacun de nous.",
+    "lead": "Nous construisons un projet local fondé sur l'écoute : des priorités définies avec les habitants, des engagements clairs et un suivi public de chaque action menée dans la commune.",
+    "cta1": {
+      "label": "Découvrir le programme",
+      "href": "#programme"
+    },
+    "cta2": {
+      "label": "Rencontrer le candidat",
+      "href": "#candidat"
+    },
+    "stats": [
+      {
+        "value": "45",
+        "label": "propositions"
+      },
+      {
+        "value": "120+",
+        "label": "rencontres"
+      },
+      {
+        "value": "3 200",
+        "label": "bénévoles"
+      }
+    ],
+    "cardA": {
+      "label": "Programme",
+      "value": "3 priorités claires",
+      "icon": "list-checks"
+    },
+    "cardB": {
+      "label": "Écoute",
+      "value": "120+ rencontres",
+      "icon": "messages-square"
+    },
+    "images": {
+      "background": "Wide cinematic photograph of a lively Central African neighbourhood street at golden hour, local residents of different ages chatting and walking together, small shops, green trees and warm natural light, subjects framed in the right third of the image, left side calm, softly out of focus and darker for text overlay, shallow depth of field, documentary photography style, natural colors with subtle green and orange tones, 1920x1200, no text, no logo, no watermark, no close-up faces",
+      "deck": "Portrait photograph 4:5 of a diverse group of residents (women, men, elders, young people) gathered outdoors in a local neighbourhood square, seen from a slight distance, natural daylight, warm and optimistic mood, central subject, bottom corners left empty and uncluttered, no identifiable individual in close-up, no text, no signage with readable words, 860x1075"
+    }
+  },
+  "s3": {
+    "badge": "Priorité 1 · Climat et cadre de vie",
+    "title": "Un cadre de vie **plus sain**, dès maintenant.",
+    "lead": "Assainissement, gestion des déchets, reboisement et énergie propre : des actions concrètes et mesurables pour des quartiers plus salubres et une commune mieux préparée aux dérèglements climatiques.",
+    "cta1": {
+      "label": "Voir les mesures",
+      "href": "#programme"
+    },
+    "cta2": {
+      "label": "Agir avec nous",
+      "href": "#participer"
+    },
+    "stats": [
+      {
+        "value": "12",
+        "label": "mesures climat"
+      },
+      {
+        "value": "10 000",
+        "label": "arbres à planter"
+      },
+      {
+        "value": "500",
+        "label": "emplois locaux verts"
+      }
+    ],
+    "cardA": {
+      "label": "Reboisement",
+      "value": "10 000 arbres",
+      "icon": "trees"
+    },
+    "cardB": {
+      "label": "Propreté",
+      "value": "Collecte renforcée",
+      "icon": "recycle"
+    },
+    "images": {
+      "background": "Wide photograph of volunteers and local workers planting young trees along a tropical urban avenue in soft morning light, lush green vegetation, red earth, subjects framed in the right third, left side calm and dark green toned for text overlay, documentary style, natural light, 1920x1200, no text, no logo, no watermark, no close-up faces",
+      "deck": "Portrait photograph 4:5 of a community tree-planting scene in a tropical neighbourhood: several people of different ages planting saplings, wheelbarrows, clean street, natural daylight, central subject, bottom corners empty and calm, no identifiable close-up faces, no text, 860x1075"
+    }
+  },
+  "s4": {
+    "badge": "Priorité 2 · Services de proximité",
+    "title": "Des services publics **proches de vous**.",
+    "lead": "Santé, eau, écoles, routes : nous priorisons les services du quotidien et publions un calendrier clair des réalisations, quartier par quartier, pour que chacun puisse suivre l'avancement.",
+    "cta1": {
+      "label": "Voir les engagements",
+      "href": "#programme"
+    },
+    "cta2": {
+      "label": "Voir l'agenda",
+      "href": "#agenda"
+    },
+    "stats": [
+      {
+        "value": "8",
+        "label": "centres de santé renforcés"
+      },
+      {
+        "value": "24",
+        "label": "écoles appuyées"
+      },
+      {
+        "value": "100 %",
+        "label": "quartiers couverts"
+      }
+    ],
+    "cardA": {
+      "label": "Santé de proximité",
+      "value": "8 centres renforcés",
+      "icon": "heart-pulse"
+    },
+    "cardB": {
+      "label": "Éducation",
+      "value": "24 écoles appuyées",
+      "icon": "school"
+    },
+    "images": {
+      "background": "Wide photograph of a modern, welcoming community health centre and a nearby primary school in a Central African town, children in uniforms walking in the distance, nurse and parents talking at the entrance, warm daylight, subjects framed in the right third, left side calm and darker for text overlay, documentary style, 1920x1200, no text, no logo, no signage with readable words, no close-up faces",
+      "deck": "Portrait photograph 4:5 of schoolchildren in uniforms and a health worker in a white coat in front of a bright community building, seen from a distance and from the side, natural daylight, central subject, bottom corners empty, no identifiable close-up faces, no readable text, 860x1075"
+    }
+  },
+  "s5": {
+    "badge": "Priorité 3 · Démocratie locale",
+    "title": "Chaque habitant a **voix au chapitre**.",
+    "lead": "Budgets participatifs, conseils de quartier et comptes rendus publics réguliers : donner la parole aux habitants à chaque étape des décisions qui concernent leur commune.",
+    "cta1": {
+      "label": "Participer",
+      "href": "#participer"
+    },
+    "cta2": {
+      "label": "Voir l'agenda",
+      "href": "#agenda"
+    },
+    "stats": [
+      {
+        "value": "5",
+        "label": "budgets participatifs"
+      },
+      {
+        "value": "300",
+        "label": "citoyens impliqués"
+      },
+      {
+        "value": "2",
+        "label": "comptes rendus publics par an"
+      }
+    ],
+    "cardA": {
+      "label": "Budgets participatifs",
+      "value": "5 budgets décidés",
+      "icon": "landmark"
+    },
+    "cardB": {
+      "label": "Conseils de quartier",
+      "value": "300 citoyens",
+      "icon": "users"
+    },
+    "images": {
+      "background": "Wide photograph of a neighbourhood assembly held outdoors under a large tree or open shelter, residents seated in a circle discussing around a table with papers, a moderator listening, warm natural light, subjects framed in the right third, left side calm and dark for text overlay, documentary style, 1920x1200, no text, no logo, no banner with words, no close-up faces",
+      "deck": "Portrait photograph 4:5 of residents of all ages raising hands during a participatory meeting in a community hall, seen from behind and from the side, natural light, central subject, bottom corners empty, no identifiable close-up faces, no text, 860x1075"
+    }
+  },
+  "s6": {
+    "badge": "Rejoignez le mouvement",
+    "title": "Votre voix compte. **Votre engagement** aussi.",
+    "lead": "Devenez bénévole, partagez le programme, accompagnez le jour du vote : chaque geste compte pour faire gagner un projet local porté par et pour les habitants.",
+    "cta1": {
+      "label": "Devenir bénévole",
+      "href": "#participer"
+    },
+    "cta2": {
+      "label": "Voir l'agenda",
+      "href": "#agenda"
+    },
+    "stats": [
+      {
+        "value": "3 200",
+        "label": "bénévoles"
+      },
+      {
+        "value": "38",
+        "label": "quartiers"
+      },
+      {
+        "value": "120+",
+        "label": "rencontres"
+      }
+    ],
+    "cardA": {
+      "label": "Bénévoles",
+      "value": "3 200 engagés",
+      "icon": "hand-heart"
+    },
+    "cardB": {
+      "label": "Prochain rendez-vous",
+      "value": "Voir l'agenda",
+      "icon": "calendar-days"
+    },
+    "images": {
+      "background": "Wide photograph of a team of young and older volunteers in casual green and orange clothing walking together through a neighbourhood, carrying plain unmarked folders, smiling, warm golden light, subjects framed in the right third, left side calm and dark for text overlay, documentary style, 1920x1200, no text, no logo, no party symbol, no flag, no close-up faces",
+      "deck": "Portrait photograph 4:5 of volunteers of different ages gathered in a circle with hands stacked together in the centre, seen from a slight distance, natural daylight, central subject, bottom corners empty, no identifiable close-up faces, no text, no logo, 860x1075"
+    }
+  },
+  "_meta": {
+    "statut": "Toutes les valeurs chiffrées sont des placeholders à valider avant publication.",
+    "negative_prompt_commun": "texte illisible, lettres déformées, watermark, logo, visages déformés, mains incorrectes, foule floue, style cartoon, surexposition, drapeau, emblème de parti, affiche électorale",
+    "negative_prompt_deck_slide_1": "visage détaillé, yeux, bouche, photo réaliste, texte, logo, trait vertical gris, cadre, drapeau, emblème de parti, ombres lourdes"
+  }
+}

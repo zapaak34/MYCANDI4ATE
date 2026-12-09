@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MYCANDIDATE</title>
+  <meta name="description" content="Site de campagne de MYCANDIDATE : biographie, programme, agenda, actualité et soutien.">
+  <meta name="theme-color" content="#0A1424">
+  <link rel="stylesheet" href="style.css">
+  <script>
+(function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+<div class="sc sc--announce">
+<section class="announcement-bar" aria-label="Annonces">
+  <div class="announcement-messages">
+
+    <!-- Glissement vertical -->
+    <div class="announcement-item is-active" data-animation="slide-up">
+      <span class="announcement-icon" aria-hidden="true">🌐</span>
+      <a href="https://sitepcrn.com" target="_blank" rel="noopener noreferrer">Visitez le sitepcrn.com</a>
+    </div>
+
+    <!-- Fondu -->
+    <div class="announcement-item" data-animation="fade">
+      <span class="announcement-icon" aria-hidden="true">🤝</span>
+      <span>Soutenez votre candidat à partir de 1000 FCFA</span>
+    </div>
+
+    <!-- Zoom -->
+    <div class="announcement-item" data-animation="zoom">
+      <span class="announcement-icon" aria-hidden="true">📚</span>
+      <span>Consultez notre bande dessinée <a href="#">ICI</a></span>
+    </div>
+
+  </div>
+
+  <div
+    class="announcement-progress is-running"
+    aria-hidden="true"
+  ></div>
+</section>
+</div>
+
+<div class="sc sc--hero">
+<a class="skip-link" href="#contenu" data-i18n="a11y.skip">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#accueil">
+        <span class="logo-variant logo-variant--dark">
+          <img class="logo-img" src="../../../Images/l0g0/S0S0_whatsapp_vert_200x200.png" alt="SOSO_" width="42" height="42" decoding="async">
+          <span class="logo-text">LIBII SOSO NOWA</span>
+        </span>
+        <span class="logo-variant logo-variant--light">
+          <img class="logo-img" src="../../../Images/l0g0/SISI_couv_whatsapp_clair_200x200.png" alt="SISI_" width="42" height="42" decoding="async">
+          <span class="logo-text">LIBII SISI NOWA</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navigation principale" data-i18n-attr="aria-label:a11y.nav">
+        <ul class="nav-list">
+          <li><a class="nav-link is-active" href="#accueil" aria-current="page" data-i18n="nav.home">Accueil</a></li>
+
+          <li class="has-submenu">
+            <button class="nav-link submenu-toggle" type="button" aria-expanded="false" aria-controls="submenu-candidat">
+              <span data-i18n="nav.candidate">Candidat</span>
+              <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <ul class="submenu" id="submenu-candidat">
+              <li><a href="#candidat" data-i18n="nav.bio">Biographie</a></li>
+              <li><a href="#candidat" data-i18n="nav.team">Équipe</a></li>
+              <li><a href="#candidat" data-i18n="nav.substitutes">Suppléants</a></li>
+            </ul>
+          </li>
+
+          <li><a class="nav-link" href="#programme" data-i18n="nav.program">Programme</a></li>
+          <li><a class="nav-link" href="#agenda" data-i18n="nav.agenda">Agenda</a></li>
+          <li><a class="nav-link" href="actualites.html" data-i18n="nav.news">Actualité</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Activer le thème clair">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2"/><path d="M12 20v2"/>
+            <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+            <path d="M2 12h2"/><path d="M20 12h2"/>
+            <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn lang-toggle" id="lang-toggle" type="button" lang="en" aria-label="Switch to English">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/>
+            <path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>
+          </svg>
+          <span class="lang-code" id="lang-code" aria-hidden="true">FR</span>
+        </button>
+
+        <button class="btn btn-support" id="support-open" type="button" aria-haspopup="dialog" aria-controls="support-modal">
+          <svg class="icon icon-fill" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+          </svg>
+          <span data-i18n="cta.support">Soutenir</span>
+        </button>
+
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu">
+          <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <img class="hero-bg-slide is-active" src="images/hero/bg_deck_1.jpg" alt="" fetchpriority="high" decoding="async">
+        <img class="hero-bg-slide" src="images/hero/bg_deck_2.jpg" alt="" loading="lazy" decoding="async">
+        <img class="hero-bg-slide" src="images/hero/bg_deck_3.jpg" alt="" loading="lazy" decoding="async">
+        <img class="hero-bg-slide" src="images/hero/bg_deck_4.jpg" alt="" loading="lazy" decoding="async">
+        <img class="hero-bg-slide" src="images/hero/bg_deck_5.jpg" alt="" loading="lazy" decoding="async">
+        <span class="blob blob-1"></span>
+        <span class="blob blob-2"></span>
+        <span class="blob blob-3"></span>
+      </div>
+
+      <div class="container hero-inner">
+
+        <!-- ===== CONTENU (gauche) ===== -->
+        <div class="hero-content">
+          <div class="hero-slider" id="hero-slider" aria-live="polite">
+
+            <article class="hero-slide is-active" role="group" aria-roledescription="slide" data-i18n-attr="aria-label:s1.label">
+              <p class="badge">
+                <span class="badge-dot" aria-hidden="true"></span>
+                <span data-i18n="s1.badge">Votre candidate</span>
+              </p>
+              <h1 id="hero-title" data-i18n-html="s1.title">Une candidate <span class="gradient-text">de proximité</span>, à votre écoute.</h1>
+              <p class="lead" data-i18n="s1.lead">Prénom Nom s'engage pour une commune plus proche de ses habitants&nbsp;: écouter, décider avec vous et rendre des comptes. Découvrez son parcours, ses engagements et son équipe.</p>
+              <div class="hero-cta">
+                <a class="btn btn-primary btn-lg" href="#candidat">
+                  <span data-i18n="s1.cta1">Découvrir son parcours</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+                <a class="btn btn-ghost btn-lg" href="#programme">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19.5V6a2 2 0 0 1 2-2h13"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M20 17v4H6.5"/></svg>
+                  <span data-i18n="s1.cta2">Voir le programme</span>
+                </a>
+              </div>
+              <ul class="hero-stats">
+                <li><strong data-i18n="s1.stat1.value">45</strong><span data-i18n="s1.stat1">propositions</span></li>
+                <li><strong data-i18n="s1.stat2.value">38</strong><span data-i18n="s1.stat2">quartiers</span></li>
+                <li><strong data-i18n="s1.stat3.value">120+</strong><span data-i18n="s1.stat3">rencontres</span></li>
+              </ul>
+            </article>
+
+            <article class="hero-slide" role="group" aria-roledescription="slide" data-i18n-attr="aria-label:s2.label">
+              <p class="badge">
+                <span class="badge-dot" aria-hidden="true"></span>
+                <span data-i18n="s2.badge">Notre vision commune</span>
+              </p>
+              <h2 class="slide-title" data-i18n-html="s2.title">Une commune qui <span class="gradient-text">avance ensemble</span>, avec chacun de nous.</h2>
+              <p class="lead" data-i18n="s2.lead">Nous construisons un projet local fondé sur l'écoute&nbsp;: des priorités définies avec les habitants, des engagements clairs et un suivi public de chaque action menée dans la commune.</p>
+              <div class="hero-cta">
+                <a class="btn btn-primary btn-lg" href="#programme">
+                  <span data-i18n="s2.cta1">Découvrir le programme</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+                <a class="btn btn-ghost btn-lg" href="#candidat">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  <span data-i18n="s2.cta2">Rencontrer le candidat</span>
+                </a>
+              </div>
+              <ul class="hero-stats">
+                <li><strong data-i18n="s2.stat1.value">45</strong><span data-i18n="s2.stat1">propositions</span></li>
+                <li><strong data-i18n="s2.stat2.value">120+</strong><span data-i18n="s2.stat2">rencontres</span></li>
+                <li><strong data-i18n="s2.stat3.value">3&#8239;200</strong><span data-i18n="s2.stat3">bénévoles</span></li>
+              </ul>
+            </article>
+
+            <article class="hero-slide" role="group" aria-roledescription="slide" data-i18n-attr="aria-label:s3.label">
+              <p class="badge">
+                <span class="badge-dot" aria-hidden="true"></span>
+                <span data-i18n="s3.badge">Priorité 1 · Climat et cadre de vie</span>
+              </p>
+              <h2 class="slide-title" data-i18n-html="s3.title">Un cadre de vie <span class="gradient-text">plus sain</span>, dès maintenant.</h2>
+              <p class="lead" data-i18n="s3.lead">Assainissement, gestion des déchets, reboisement et énergie propre&nbsp;: des actions concrètes et mesurables pour des quartiers plus salubres et une commune mieux préparée aux dérèglements climatiques.</p>
+              <div class="hero-cta">
+                <a class="btn btn-primary btn-lg" href="#programme">
+                  <span data-i18n="s3.cta1">Voir les mesures</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+                <a class="btn btn-ghost btn-lg" href="#participer">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  <span data-i18n="s3.cta2">Agir avec nous</span>
+                </a>
+              </div>
+              <ul class="hero-stats">
+                <li><strong data-i18n="s3.stat1.value">12</strong><span data-i18n="s3.stat1">mesures climat</span></li>
+                <li><strong data-i18n="s3.stat2.value">10&#8239;000</strong><span data-i18n="s3.stat2">arbres à planter</span></li>
+                <li><strong data-i18n="s3.stat3.value">500</strong><span data-i18n="s3.stat3">emplois locaux verts</span></li>
+              </ul>
+            </article>
+
+            <article class="hero-slide" role="group" aria-roledescription="slide" data-i18n-attr="aria-label:s4.label">
+              <p class="badge">
+                <span class="badge-dot" aria-hidden="true"></span>
+                <span data-i18n="s4.badge">Priorité 2 · Services de proximité</span>
+              </p>
+              <h2 class="slide-title" data-i18n-html="s4.title">Des services publics <span class="gradient-text">proches de vous</span>.</h2>
+              <p class="lead" data-i18n="s4.lead">Santé, eau, écoles, routes&nbsp;: nous priorisons les services du quotidien et publions un calendrier clair des réalisations, quartier par quartier, pour que chacun puisse suivre l'avancement.</p>
+              <div class="hero-cta">
+                <a class="btn btn-primary btn-lg" href="#programme">
+                  <span data-i18n="s4.cta1">Voir les engagements</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+                <a class="btn btn-ghost btn-lg" href="#agenda">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+                  <span data-i18n="s4.cta2">Voir l'agenda</span>
+                </a>
+              </div>
+              <ul class="hero-stats">
+                <li><strong data-i18n="s4.stat1.value">8</strong><span data-i18n="s4.stat1">centres de santé renforcés</span></li>
+                <li><strong data-i18n="s4.stat2.value">24</strong><span data-i18n="s4.stat2">écoles appuyées</span></li>
+                <li><strong data-i18n="s4.stat3.value">100&nbsp;%</strong><span data-i18n="s4.stat3">quartiers couverts</span></li>
+              </ul>
+            </article>
+
+            <article class="hero-slide" role="group" aria-roledescription="slide" data-i18n-attr="aria-label:s5.label">
+              <p class="badge">
+                <span class="badge-dot" aria-hidden="true"></span>
+                <span data-i18n="s5.badge">Priorité 3 · Démocratie locale</span>
+              </p>
+              <h2 class="slide-title" data-i18n-html="s5.title">Chaque habitant a <span class="gradient-text">voix au chapitre</span>.</h2>
+              <p class="lead" data-i18n="s5.lead">Budgets participatifs, conseils de quartier et comptes rendus publics réguliers&nbsp;: donner la parole aux habitants à chaque étape des décisions qui concernent leur commune.</p>
+              <div class="hero-cta">
+                <a class="btn btn-primary btn-lg" href="#participer">
+                  <span data-i18n="s5.cta1">Participer</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+                <a class="btn btn-ghost btn-lg" href="#agenda">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+                  <span data-i18n="s5.cta2">Voir l'agenda</span>
+                </a>
+              </div>
+              <ul class="hero-stats">
+                <li><strong data-i18n="s5.stat1.value">5</strong><span data-i18n="s5.stat1">budgets participatifs</span></li>
+                <li><strong data-i18n="s5.stat2.value">300</strong><span data-i18n="s5.stat2">citoyens impliqués</span></li>
+                <li><strong data-i18n="s5.stat3.value">2</strong><span data-i18n="s5.stat3">comptes rendus publics par an</span></li>
+              </ul>
+            </article>
+
+          </div>
+
+          <div class="hero-nav" role="group" aria-label="Navigation du carrousel" data-i18n-attr="aria-label:a11y.sliderNav">
+            <button class="slider-arrow" id="prev-slide" type="button" data-i18n-attr="aria-label:a11y.prevSlide" aria-label="Diapositive précédente">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button class="slider-arrow" id="next-slide" type="button" data-i18n-attr="aria-label:a11y.nextSlide" aria-label="Diapositive suivante">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ===== VISUEL (droite) — DECK DE CARTES ===== -->
+        <div class="hero-visual">
+          <div class="hero-visuals" id="hero-visuals" aria-hidden="true">
+
+            <div class="hero-visual-slide visual-1 is-active">
+              <div class="portrait">
+                <img src="images/hero/deck_1.jpg" alt="" width="860" height="1105" decoding="async">
+              </div>
+              <div class="float-card card-field">
+                <span class="float-icon">
+                  <svg class="icon" viewBox="0 0 24 24" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>
+                </span>
+                <span>
+                  <small data-i18n="s1.cardA.label">Candidate</small>
+                  <strong data-i18n="s1.cardA.value">Prénom Nom</strong>
+                </span>
+              </div>
+              <div class="float-card card-event">
+                <span class="float-icon">
+                  <svg class="icon" viewBox="0 0 24 24" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <span>
+                  <small data-i18n="s1.cardB.label">Circonscription</small>
+                  <strong data-i18n="s1.cardB.value">À renseigner</strong>
+                </span>
+              </div>
+            </div>
+
+            <div class="hero-visual-slide visual-2">
+              <div class="portrait">
+                <img src="images/hero/deck_2.jpg" alt="" width="860" height="1105" loading="lazy" decoding="async">
+              </div>
+              <div class="float-card card-field">
+                <span class="float-icon">
+                  <svg class="icon" viewBox="0 0 24 24" focusable="false"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
+                </span>
+                <span>
+                  <small data-i18n="s2.cardA.label">Programme</small>
+                  <strong data-i18n="s2.cardA.value">3 priorités claires</strong>
+                </span>
+              </div>
+              <div class="float-card card-event">
+                <span class="float-icon">
+                  <svg class="icon" viewBox="0 0 24 24" focusable="false"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg>
+                </span>
+                <span>
+                  <small data-i18n="s2.cardB.label">Écoute</small>
+                  <strong data-i18n="s2.cardB.value">120+ rencontres</strong>
+                </span>
+              </div>
+            </div>
+
+            <div class="hero-visual-slide visual-3">
+              <div class="portrait">
+                <img src="images/hero/deck_3.jpg" alt="" width="860" height="1105" loading="lazy" decoding="async">
+              </div>
+              <div class="float-card card-field">
+                <span class="float-icon">
+                  <svg class="icon" viewBox="0 0 24 24" focusable="false"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"/><path d="M7 16v6"/><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/></svg>
+                </span>
+                <span>
+                  <small data-i18n="s3.cardA.label">Reboisement</small>
+                  <strong data-i18n="s3.cardA.value">10&#8239;000 arbres</strong>
+                </span>
+              </div>
+              <div class="float-card card-event">
+                <span class="float-icon">
+                  <svg class="icon" viewBox="0 0 24 24" focusable="false"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/><path d="m13.378 9.633 4.096 1.098 1.097-4.096"/></svg>
+                </span>
+                <span>
+                  <small data-i18n="s3.cardB.label">Propreté</small>
+                  <strong data-i18n="s3.cardB.value">Collecte renforcée</strong>
+                </span>
+              </div>
+            </div>
+
+            <div class="hero-visual-slide visual-4">
+              <div class="portrait">
+                <img src="images/hero/deck_4.jpg" alt="" width="860" height="1105" loading="lazy" decoding="async">
+              </div>
+              <div class="float-card card-field">
+                <span class="float-icon">
+                  <svg class="icon" viewBox="0 0 24 24" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>
+                </span>
+                <span>
+                  <small data-i18n="s4.cardA.label">Santé de proximité</small>
+                  <strong data-i18n="s4.cardA.value">8 centres renforcés</strong>
+                </span>
+              </div>
+              <div class="float-card card-event">
+                <span class="float-icon">
+                  <svg class="icon" viewBox="0 0 24 24" focusable="false"><path d="M14 22v-4a2 2 0 1 0-4 0v4"/><path d="m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2"/><path d="M18 5v17"/><path d="m4 6 8-4 8 4"/><path d="M6 5v17"/><circle cx="12" cy="9" r="2"/></svg>
+                </span>
+                <span>
+                  <small data-i18n="s4.cardB.label">Éducation</small>
+                  <strong data-i18n="s4.cardB.value">24 écoles appuyées</strong>
+                </span>
+              </div>
+            </div>
+
+            <div class="hero-visual-slide visual-5">
+              <div class="portrait">
+                <img src="images/hero/deck_5.jpg" alt="" width="860" height="1105" loading="lazy" decoding="async">
+              </div>
+              <div class="float-card card-field">
+                <span class="float-icon">
+                  <svg class="icon" viewBox="0 0 24 24" focusable="false"><path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></svg>
+                </span>
+                <span>
+                  <small data-i18n="s5.cardA.label">Budgets participatifs</small>
+                  <strong data-i18n="s5.cardA.value">5 budgets décidés</strong>
+                </span>
+              </div>
+              <div class="float-card card-event">
+                <span class="float-icon">
+                  <svg class="icon" viewBox="0 0 24 24" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                <span>
+                  <small data-i18n="s5.cardB.label">Conseils de quartier</small>
+                  <strong data-i18n="s5.cardB.value">300 citoyens</strong>
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="sc sc--candidat" id="candidat">
+<!-- ============ BARRE SUPÉRIEURE ============ -->
+<header class="topbar">
+  <p class="brand">
+    <span class="brand-variant brand-variant--dark">LIBII SOSO NOWA - LEGISLATIVES 2027</span>
+    <span class="brand-variant brand-variant--light">LIBII SISI NOWA - LEGISLATIVES 2027</span>
+  </p>
+
+  
+</header>
+
+<!-- ============ SECTION CANDIDAT ============ -->
+
+  <section class="candidate" aria-label="Section candidat">
+
+    <!-- ---------- Zone 1/4 : mot de bienvenue ---------- -->
+    <div class="intro">
+      <p class="intro__eyebrow">Mot de bienvenue</p>
+      <div class="intro__viewport" id="intro-viewport">
+        <div class="intro__marquee" id="intro-marquee">
+          <div class="intro__scroll" id="intro-scroll">
+            <p>
+              Chères concitoyennes, chers concitoyens,
+            </p>
+            <p>
+              C'est avec une profonde gratitude et un engagement renouvelé que je vous
+              accueille dans mon espace candidat pour les élections législatives de
+              2027, sous les couleurs du parti LIBII.
+            </p>
+            <p>
+              Depuis toujours, je parcours nos quartiers, nos villages et nos marchés
+              à votre rencontre : je connais vos préoccupations, celles des familles
+              qui peinent à boucler le mois, des jeunes qui cherchent un premier
+              emploi, des aînés qui attendent des soins dignes et des agriculteurs qui
+              nourrissent nos régions.
+            </p>
+            <p>
+              Je m'engage à porter votre voix au parlement avec la même énergie que
+              celle qui anime nos équipes sur le terrain : transparence dans la
+              gestion publique, soutien à l'entrepreneuriat local, investissement
+              dans l'école et la santé, et protection de notre environnement.
+            </p>
+            <p>
+              Ce combat n'est pas le mien seul : il est le nôtre. Chaque visite dans
+              les commerces de proximité, chaque rencontre dans les associations,
+              chaque discussion au coin de la rue nourrit notre programme.
+            </p>
+            <p>
+              Merci de votre confiance. Ensemble, faisons de ces élections un moment
+              de fierté pour notre circonscription et pour notre pays.
+            </p>
+            <p class="intro__signature">Ensemble, construisons demain</p>
+          </div>
+        </div>
+      </div>
+      <button class="intro__read" id="intro-read" type="button" hidden>Lire</button>
+    </div>
+
+    <!-- ---------- Zone 3/4 : carrousel ---------- -->
+    <div class="carousel"
+         id="carousel"
+         role="group"
+         aria-roledescription="carrousel"
+         aria-label="Présentation du candidat : biographie, suppléants et équipe">
+
+      <div class="carousel__stage">
+
+        <div class="carousel__viewport">
+          <div class="carousel__track" id="carousel-track">
+
+            <!-- Diapositive 1 — Biographie -->
+            <section class="slide slide--bio"
+                     id="slide-1"
+                     role="group"
+                     aria-roledescription="diapositive"
+                     aria-label="1 sur 3 : Biographie">
+              <h2 class="slide__title">Biographie</h2>
+              <div class="bio__body" id="bio-body">
+                <span class="bio__photo" aria-hidden="true">
+                  <img class="bio__photo-img bio__photo-img--dark" src="../../../Images/Bi0graphie/bi0_2_600px.jpg" alt="" width="600" height="600" decoding="async">
+                  <img class="bio__photo-img bio__photo-img--light" src="../../../Images/Bi0graphie/bi0_1_600px.jpg" alt="" width="600" height="600" decoding="async">
+                </span>
+                <p>
+                  <strong>Lorem ipsum dolor sit amet</strong>, consectetur adipiscing
+                  elit. Integer posuere erat a ante venenatis dapibus posuere velit
+                  aliquet. Cras mattis consectetur purus sit amet fermentum. Donec
+                  ullamcorper nulla non metus auctor fringilla.
+                </p>
+                <p>
+                  Maecenas sed diam eget risus varius blandit sit amet non magna.
+                  Vestibulum id ligula porta felis euismod semper. Nullam quis risus
+                  eget urna mollis ornare vel eu leo. Aenean lacinia bibendum nulla
+                  sed consectetur.
+                </p>
+                <p>
+                  Nulla vitae elit libero, a pharetra augue. Curabitur blandit tempus
+                  porttitor. Fusce dapibus, tellus ac cursus commodo, tortor mauris
+                  condimentum nibh, ut fermentum massa justo sit amet risus. Etiam
+                  porta sem malesuada magna mollis euismod. Donec id elit non mi porta
+                  gravida at eget metus.
+                </p>
+                <p>
+                  Integer posuere erat a ante venenatis dapibus posuere velit aliquet.
+                  Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor
+                  auctor. Duis mollis, est non commodo luctus, nisi erat porttitor
+                  ligula, eget lacinia odio sem nec elit. Morbi leo risus, porta ac
+                  consectetur ac, vestibulum at eros.
+                </p>
+                <p>
+                  Cum sociis natoque penatibus et magnis dis parturient montes,
+                  nascetur ridiculus mus. Aenean eu leo quam. Pellentesque ornare sem
+                  lacinia quam venenatis vestibulum. Vestibulum id ligula porta felis
+                  euismod semper. Cras justo odio, dapibus ac facilisis in, egestas
+                  eget quam.
+                </p>
+                <ul class="tags">
+                  <li>Engagement local</li>
+                  <li>Éducation</li>
+                  <li>Transition écologique</li>
+                  <li>Solidarité</li>
+                </ul>
+              </div>
+              <div class="bio__actions">
+                <button class="bio__read" id="bio-read" type="button">Lire</button>
+              </div>
+            </section>
+
+            <!-- Diapositive 2 — Suppléants -->
+            <section class="slide slide--subs"
+                     id="slide-2"
+                     role="group"
+                     aria-roledescription="diapositive"
+                     aria-label="2 sur 3 : Suppléants">
+              <h2 class="slide__title">Suppléants</h2>
+              <div class="alt-grid">
+                <article class="alt-card">
+                  <div class="alt-card__head">
+                    <img class="alt-card__avatar" src="../../../Images/Bi0graphie/suppleant_1_200px.jpg" alt="" width="200" height="200" decoding="async">
+                    <div class="alt-card__id">
+                      <h3>Nadia D.</h3>
+                      <p class="team__role">Suppléante</p>
+                    </div>
+                  </div>
+                  <p class="alt-card__label">Suppléant 1</p>
+                  <p class="alt-card__desc">Engagée sur le terrain, à l'écoute des habitants et des associations du territoire.</p>
+                </article>
+                <article class="alt-card">
+                  <div class="alt-card__head">
+                    <img class="alt-card__avatar" src="../../../Images/Bi0graphie/suppleant_2_200px.jpg" alt="" width="200" height="200" decoding="async">
+                    <div class="alt-card__id">
+                      <h3>Prénom Nom</h3>
+                      <p class="team__role">Fonction</p>
+                    </div>
+                  </div>
+                  <p class="alt-card__label">Suppléant 2</p>
+                  <p class="alt-card__desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+                </article>
+                <article class="alt-card">
+                  <div class="alt-card__head">
+                    <img class="alt-card__avatar" src="../../../Images/Bi0graphie/suppleant_3_200px.jpg" alt="" width="200" height="200" decoding="async">
+                    <div class="alt-card__id">
+                      <h3>Prénom Nom</h3>
+                      <p class="team__role">Fonction</p>
+                    </div>
+                  </div>
+                  <p class="alt-card__label">Suppléant 3</p>
+                  <p class="alt-card__desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+                </article>
+              </div>
+            </section>
+
+            <!-- Diapositive 3 — Équipe -->
+            <section class="slide slide--team"
+                     id="slide-3"
+                     role="group"
+                     aria-roledescription="diapositive"
+                     aria-label="3 sur 3 : Équipe">
+              <h2 class="slide__title">Équipe</h2>
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Une équipe
+                engagée, disponible sur le terrain et à votre écoute. Bénévoles,
+                militants et permanents se mobilisent chaque jour pour porter le
+                projet auprès des habitants, dans les quartiers et les villages du
+                territoire.
+              </p>
+              <div class="team__viewport">
+                <ul class="team" id="team-track">
+                  <li class="team__member">
+                    <div class="team__head">
+                      <img class="team__avatar" src="../../../Images/Bi0graphie/equipe_2_100px.jpg" alt="" width="100" height="100" decoding="async">
+                      <h3>Amine L.</h3>
+                    </div>
+                    <p class="team__role">Direction de campagne</p>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do. Proximité avec les équipes locales.</p>
+                  </li>
+                  <li class="team__member">
+                    <div class="team__head">
+                      <img class="team__avatar" src="../../../Images/Bi0graphie/equipe_1_100px.jpg" alt="" width="100" height="100" decoding="async">
+                      <h3>Claire M.</h3>
+                    </div>
+                    <p class="team__role">Communication</p>
+                    <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco. Relais du programme sur le terrain.</p>
+                  </li>
+                  <li class="team__member">
+                    <div class="team__head">
+                      <img class="team__avatar" src="../../../Images/Bi0graphie/equipe_3_100px.jpg" alt="" width="100" height="100" decoding="async">
+                      <h3>Samira B.</h3>
+                    </div>
+                    <p class="team__role">Terrain &amp; mobilisation</p>
+                    <p>Duis aute irure dolor in reprehenderit in voluptate velit. Rencontres citoyennes et actions de proximité.</p>
+                  </li>
+                </ul>
+              </div>
+              <p class="team__note">
+                Envie de rejoindre l'aventure ? L'équipe accueille toutes les bonnes
+                volontés, quel que soit le temps que vous pouvez donner.
+              </p>
+            </section>
+
+          </div><!-- /.carousel__track -->
+        </div><!-- /.carousel__viewport -->
+
+        <!-- Flèches latérales -->
+        <button class="carousel__arrow carousel__arrow--prev" type="button"
+                aria-label="Diapositive précédente">
+          <span aria-hidden="true">‹</span>
+        </button>
+        <button class="carousel__arrow carousel__arrow--next" type="button"
+                aria-label="Diapositive suivante">
+          <span aria-hidden="true">›</span>
+        </button>
+
+      </div><!-- /.carousel__stage -->
+
+      <!-- Points de navigation -->
+      <div class="carousel__dots" id="carousel-dots">
+        <button class="carousel__dot" type="button" aria-current="true"
+                aria-label="Aller à la diapositive 1 : Biographie"></button>
+        <button class="carousel__dot" type="button"
+                aria-label="Aller à la diapositive 2 : Suppléants"></button>
+        <button class="carousel__dot" type="button"
+                aria-label="Aller à la diapositive 3 : Équipe"></button>
+      </div>
+
+      <!-- Annonce vocale du changement de diapositive -->
+      <p class="visually-hidden" id="carousel-status" aria-live="polite"></p>
+
+    </div><!-- /.carousel -->
+
+  </section>
+
+  <dialog class="read-dialog" id="intro-dialog" aria-labelledby="intro-dialog-title">
+    <div class="read-dialog-head">
+      <h2 id="intro-dialog-title">Mot de bienvenue</h2>
+      <button class="read-dialog-close" id="intro-dialog-close" type="button"
+              aria-label="Fermer la fenêtre">×</button>
+    </div>
+    <div class="read-dialog-body" id="intro-dialog-body"></div>
+  </dialog>
+
+  <dialog class="read-dialog" id="bio-dialog" aria-labelledby="bio-dialog-title">
+    <div class="read-dialog-head">
+      <h2 id="bio-dialog-title">Biographie</h2>
+      <button class="read-dialog-close" id="bio-dialog-close" type="button"
+              aria-label="Fermer la fenêtre">×</button>
+    </div>
+    <div class="read-dialog-body" id="bio-dialog-body"></div>
+  </dialog>
+</div>
+
+<div class="sc sc--programme" id="programme">
+<section class="programme" aria-labelledby="titre-programme">
+
+  <header class="programme-entete">
+    <div class="entete-texte">
+      <h1 id="titre-programme">Programme</h1>
+      <p class="sous-titre">
+        Nos engagements pour les régions du Centre, de l'Ouest, de l'Est et du Sud.
+      </p>
+    </div>
+  </header>
+
+  <div class="colonnes">
+
+    <!-- ================= COLONNE GAUCHE : PROGRAMME DE CAMPAGNE ================= -->
+    <div class="colonne colonne-gauche">
+      <h2 class="colonne-titre">Programme de campagne</h2>
+
+      <div class="onglets-conteneur">
+
+        <!-- Liste verticale d'onglets (rotation automatique toutes les 5 s) -->
+        <div class="onglets" role="tablist" aria-orientation="vertical"
+             aria-label="Rubriques du programme — rotation automatique toutes les 5 secondes">
+          <button class="onglet actif" id="onglet-sante"     role="tab" aria-selected="true"  aria-controls="panneau-sante"     tabindex="0">Santé</button>
+          <button class="onglet"        id="onglet-economie"  role="tab" aria-selected="false" aria-controls="panneau-economie"  tabindex="-1">Économie</button>
+          <button class="onglet"        id="onglet-education" role="tab" aria-selected="false" aria-controls="panneau-education" tabindex="-1">Éducation</button>
+          <button class="onglet"        id="onglet-securite"  role="tab" aria-selected="false" aria-controls="panneau-securite"  tabindex="-1">Sécurité</button>
+          <button class="onglet"        id="onglet-emploi"    role="tab" aria-selected="false" aria-controls="panneau-emploi"    tabindex="-1">Emploi</button>
+          <button class="onglet"        id="onglet-vie-chere" role="tab" aria-selected="false" aria-controls="panneau-vie-chere" tabindex="-1">Vie chère</button>
+          <button class="onglet"        id="onglet-services-publics" role="tab" aria-selected="false" aria-controls="panneau-services-publics" tabindex="-1">Services publics, infrastructure</button>
+        </div>
+
+        <!-- Panneaux de texte associés -->
+        <div class="panneaux">
+
+          <div class="panneau actif" id="panneau-sante" role="tabpanel" aria-labelledby="onglet-sante" tabindex="0">
+            <h3>Santé</h3>
+            <ul>
+              <li>La santé est un droit, pas un privilège.</li>
+              <li>Nous construirons dix centres de santé de proximité et rééquiperons les hôpitaux régionaux en matériel moderne.</li>
+              <li>La couverture sanitaire universelle sera étendue par étapes, en priorité aux mères et aux jeunes enfants.</li>
+              <li>Nous recruterons et formerons massivement des personnels soignants pour les zones rurales, aujourd'hui les plus mal desservies.</li>
+            </ul>
+          </div>
+
+          <div class="panneau" id="panneau-economie" role="tabpanel" aria-labelledby="onglet-economie" tabindex="0">
+            <h3>Économie</h3>
+            <ul>
+              <li>Notre économie doit créer des emplois ici, dans nos régions, et pas seulement dans les grandes villes.</li>
+              <li>Nous créerons un fonds de soutien aux petites entreprises et aux jeunes agriculteurs, avec des taux d'intérêt plafonnés.</li>
+              <li>Les formalités de création d'entreprise seront réduites à quarante-huit heures et entièrement dématérialisées.</li>
+              <li>Nous investirons enfin dans la transformation locale de nos produits, afin d'exporter de la valeur ajoutée plutôt que des matières premières.</li>
+            </ul>
+          </div>
+
+          <div class="panneau" id="panneau-education" role="tabpanel" aria-labelledby="onglet-education" tabindex="0">
+            <h3>Éducation</h3>
+            <ul>
+              <li>Chaque enfant doit pouvoir apprendre dans des conditions dignes, de la maternelle à l'université.</li>
+              <li>Nous réhabiliterons les écoles rurales et distribuerons gratuitement les manuels scolaires essentiels.</li>
+              <li>La formation professionnelle sera développée en partenariat avec les entreprises locales, pour que chaque jeune sorte du système avec un métier entre les mains.</li>
+              <li>Nous revaloriserons enfin le statut et la rémunération des enseignants.</li>
+            </ul>
+          </div>
+
+          <div class="panneau" id="panneau-securite" role="tabpanel" aria-labelledby="onglet-securite" tabindex="0">
+            <h3>Sécurité</h3>
+            <ul>
+              <li>La sécurité des personnes et des biens est la première condition de la liberté.</li>
+              <li>Nous renforcerons les effectifs de proximité dans les quartiers comme dans les zones rurales.</li>
+              <li>Un plan national d'éclairage public et de vidéosurveillance sera déployé dans les chefs-lieux.</li>
+              <li>Nous miserons aussi sur la prévention, avec des maisons de justice et des programmes dédiés à la jeunesse.</li>
+              <li>La police sera mieux formée, mieux équipée et plus proche des citoyens.</li>
+            </ul>
+          </div>
+
+          <div class="panneau" id="panneau-emploi" role="tabpanel" aria-labelledby="onglet-emploi" tabindex="0">
+            <h3>Emploi</h3>
+            <ul>
+              <li>Un plan d'apprentissage et de formation professionnelle, cofinancé avec les entreprises locales, pour que chaque jeune sorte de l'école avec un métier.</li>
+              <li>Des chantiers publics locaux d'entretien des routes, des écoles et des centres de santé, qui embauchent dans les villages.</li>
+              <li>Un accompagnement des jeunes entrepreneurs : microcrédit à taux plafonné et création d'entreprise en quarante-huit heures.</li>
+              <li>La transformation locale de nos produits, pour créer la valeur ajoutée ici plutôt que l'exporter ailleurs.</li>
+            </ul>
+          </div>
+
+          <div class="panneau" id="panneau-vie-chere" role="tabpanel" aria-labelledby="onglet-vie-chere" tabindex="0">
+            <h3>Vie chère</h3>
+            <ul>
+              <li>Des prix affichés et contrôlés sur les marchés, avec une lutte ferme contre la spéculation sur les produits de première nécessité.</li>
+              <li>Un soutien à l'agriculture vivrière et aux circuits courts, pour réduire les coûts de transport des denrées jusqu'aux marchés.</li>
+              <li>Le plafonnement des frais du quotidien : démarches administratives, transport public et frais bancaires de base.</li>
+              <li>Des tarifs sociaux ciblés pour les ménages modestes, afin de protéger leur pouvoir d'achat.</li>
+            </ul>
+          </div>
+
+          <div class="panneau" id="panneau-services-publics" role="tabpanel" aria-labelledby="onglet-services-publics" tabindex="0">
+            <h3>Services publics, infrastructure</h3>
+            <ul>
+              <li>La réhabilitation des routes rurales qui relient les villages aux marchés et aux hôpitaux.</li>
+              <li>L'extension de l'eau potable et de l'électricité, y compris solaire, dans les zones les plus mal desservies.</li>
+              <li>Des maisons de services publics de proximité, pour les démarches administratives du quotidien.</li>
+              <li>Un transport public abordable entre les chefs-lieux et les villages.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ================= COLONNE DROITE : AGENDA DE CAMPAGNE ================= -->
+    <div class="colonne colonne-droite" id="agenda">
+      <h2 class="colonne-titre">Agenda</h2>
+
+      <div class="agenda-viewport" tabindex="0"
+           aria-label="Agenda des événements de campagne, défilement automatique. Utilisez la molette pour parcourir la liste.">
+        <!-- Rempli par JavaScript : deux listes identiques pour la boucle -->
+        <div class="agenda-piste" id="agenda-piste"></div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+</div>
+
+<div class="sc sc--actualite" id="actualite">
+<!-- ================= SECTION MON ACTUALITÉ ================= -->
+    <section class="actu" aria-labelledby="actuTitle">
+
+      <header class="actu-head">
+        <h2 class="actu-title" id="actuTitle">MON ACTUALITÉ</h2>
+        <a class="btn-all" href="actualites.html">Tous les articles</a>
+      </header>
+
+      <div class="carousel" id="actu-carousel">
+        <div class="viewport" id="actu-viewport">
+          <!-- Les cards sont injectées ici par le JavaScript -->
+          <div class="track" id="actu-track"></div>
+        </div>
+      </div>
+
+      <div class="carousel-nav">
+        <button class="nav-next" id="actu-nextBtn" type="button" aria-label="Voir l'article suivant">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.5 12h15M13 5.5l6.5 6.5L13 18.5"/>
+          </svg>
+        </button>
+      </div>
+
+    </section>
+
+  <div class="modal" id="actu-modal" role="dialog" aria-modal="true"
+       aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+
+    <div class="modal-panel">
+      <button class="modal-close" type="button" data-close aria-label="Fermer la fenêtre">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+
+      <div class="modal-media">
+        <img id="actu-modalImg" src="" alt="">
+      </div>
+
+      <div class="modal-body">
+        <h3 id="actu-modalTitle"></h3>
+        <div class="modal-content" id="actu-modalContent"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sc sc--avis" id="avis">
+<!-- ======================================================================
+     ====================================================================== -->
+
+
+
+
+  <!-- ====================================================================
+       SECTION AVIS-CITOYENS
+       ==================================================================== -->
+  <section class="avis" aria-labelledby="avis-title">
+
+    <header class="avis__head">
+      <p class="avis__eyebrow">
+        <span class="avis__dot" aria-hidden="true"></span>
+        Campagne citoyenne
+      </p>
+
+      <h2 class="avis__title" id="avis-title">AVIS-CITOYENS</h2>
+
+      <h3 class="avis__subtitle">ce qu'ils pensent de ma campagne</h3>
+    </header>
+
+    <div class="carousel" data-carousel>
+
+      <div
+        class="carousel__viewport"
+        tabindex="0"
+        role="region"
+        aria-roledescription="carrousel"
+        aria-label="Témoignages de citoyens. Utilisez les flèches gauche et droite du clavier pour naviguer.">
+
+        <ul class="carousel__track">
+
+          <!-- ================= SLIDE 01 ================= -->
+          <li class="carousel__slide">
+            <article class="post">
+
+              <header class="post__head">
+                <span class="post__avatar" aria-hidden="true">NB</span>
+
+                <div class="post__id">
+                  <span class="post__name">
+                    Nadia Berthier
+                    <svg class="post__verified" viewBox="0 0 24 24"
+                         aria-label="Compte vérifié" role="img" focusable="false">
+                      <path fill="currentColor" d="m12 1.7 2.7 2.1 3.4-.3.9 3.3 2.8 2-1.4 3.2 1.4 3.2-2.8 2-.9 3.3-3.4-.3L12 22.3l-2.7-2.1-3.4.3-.9-3.3-2.8-2 1.4-3.2-1.4-3.2 2.8-2 .9-3.3 3.4.3L12 1.7Z"/>
+                      <path class="check" d="m8.1 12.3 2.5 2.5 5.2-5.4 1.4 1.4-6.6 6.8-3.9-3.9 1.4-1.4Z"/>
+                    </svg>
+                  </span>
+                  <span class="post__meta">@nadia_berthier · 14 mars</span>
+                </div>
+
+                <svg class="post__net" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true" focusable="false">
+                  <path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-3.9-.9L3 21l1.9-5.1A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5Z"/>
+                </svg>
+              </header>
+
+              <p class="post__text">
+                « J'ai assisté à la réunion de quartier jeudi soir, et pour une fois
+                j'ai eu le sentiment qu'on me parlait vraiment de mon quotidien :
+                les transports, l'école, les commerces. Des réponses concrètes et un
+                calendrier clair. Ça faisait longtemps que je n'avais pas entendu ça. »
+              </p>
+
+              <figure class="post__shot" data-file="images/temoignage-01.png">
+                <img src="images/temoignage-01.png"
+                     alt="Capture d'écran de la publication de Nadia Berthier"
+                     loading="lazy" decoding="async">
+              </figure>
+
+              <footer class="post__actions">
+                <span class="post__action">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                       aria-hidden="true" focusable="false">
+                    <path d="M20.8 5.6a5.4 5.4 0 0 0-7.7 0L12 6.7l-1.1-1.1a5.4 5.4 0 1 0-7.7 7.7l8.8 8.8 8.8-8.8a5.4 5.4 0 0 0 0-7.7Z"/>
+                  </svg>
+                  248
+                </span>
+                <span class="post__action">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                       aria-hidden="true" focusable="false">
+                    <path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-3.9-.9L3 21l1.9-5.1A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5Z"/>
+                  </svg>
+                  37
+                </span>
+                <span class="post__action">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                       aria-hidden="true" focusable="false">
+                    <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/>
+                    <path d="M16 6l-4-4-4 4"/>
+                    <path d="M12 2v14"/>
+                  </svg>
+                  62
+                </span>
+              </footer>
+
+            </article>
+          </li>
+
+          <!-- ================= SLIDE 02 ================= -->
+          <li class="carousel__slide">
+            <article class="post">
+
+              <header class="post__head">
+                <span class="post__avatar" aria-hidden="true">KM</span>
+
+                <div class="post__id">
+                  <span class="post__name">
+                    Karim Meddah
+                    <svg class="post__verified" viewBox="0 0 24 24"
+                         aria-label="Compte vérifié" role="img" focusable="false">
+                      <path fill="currentColor" d="m12 1.7 2.7 2.1 3.4-.3.9 3.3 2.8 2-1.4 3.2 1.4 3.2-2.8 2-.9 3.3-3.4-.3L12 22.3l-2.7-2.1-3.4.3-.9-3.3-2.8-2 1.4-3.2-1.4-3.2 2.8-2 .9-3.3 3.4.3L12 1.7Z"/>
+                      <path class="check" d="m8.1 12.3 2.5 2.5 5.2-5.4 1.4 1.4-6.6 6.8-3.9-3.9 1.4-1.4Z"/>
+                    </svg>
+                  </span>
+                  <span class="post__meta">@karim.meddah · 12 mars</span>
+                </div>
+
+                <svg class="post__net" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true" focusable="false">
+                  <path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-3.9-.9L3 21l1.9-5.1A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5Z"/>
+                </svg>
+              </header>
+
+              <p class="post__text">
+                « Trois propositions, trois échéances, un budget affiché noir sur blanc.
+                On peut discuter du contenu, mais le sérieux est là. J'ai 34 ans et
+                c'est la première fois que je vais voter avec autant d'envie. »
+              </p>
+
+              <figure class="post__shot" data-file="images/temoignage-02.png">
+                <img src="images/temoignage-02.png"
+                     alt="Capture d'écran de la publication de Karim Meddah"
+                     loading="lazy" decoding="async">
+              </figure>
+
+              <footer class="post__actions">
+                <span class="post__action">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                       aria-hidden="true" focusable="false">
+                    <path d="M20.8 5.6a5.4 5.4 0 0 0-7.7 0L12 6.7l-1.1-1.1a5.4 5.4 0 1 0-7.7 7.7l8.8 8.8 8.8-8.8a5.4 5.4 0 0 0 0-7.7Z"/>
+                  </svg>
+                  512
+                </span>
+                <span class="post__action">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                       aria-hidden="true" focusable="false">
+                    <path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-3.9-.9L3 21l1.9-5.1A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5Z"/>
+                  </svg>
+                  84
+                </span>
+                <span class="post__action">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                       aria-hidden="true" focusable="false">
+                    <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/>
+                    <path d="M16 6l-4-4-4 4"/>
+                    <path d="M12 2v14"/>
+                  </svg>
+                  121
+                </span>
+              </footer>
+
+            </article>
+          </li>
+
+          <!-- ================= SLIDE 03 ================= -->
+          <li class="carousel__slide">
+            <article class="post">
+
+              <header class="post__head">
+                <span class="post__avatar" aria-hidden="true">EF</span>
+
+                <div class="post__id">
+                  <span class="post__name">
+                    Élise Fontaine
+                    <svg class="post__verified" viewBox="0 0 24 24"
+                         aria-label="Compte vérifié" role="img" focusable="false">
+                      <path fill="currentColor" d="m12 1.7 2.7 2.1 3.4-.3.9 3.3 2.8 2-1.4 3.2 1.4 3.2-2.8 2-.9 3.3-3.4-.3L12 22.3l-2.7-2.1-3.4.3-.9-3.3-2.8-2 1.4-3.2-1.4-3.2 2.8-2 .9-3.3 3.4.3L12 1.7Z"/>
+                      <path class="check" d="m8.1 12.3 2.5 2.5 5.2-5.4 1.4 1.4-6.6 6.8-3.9-3.9 1.4-1.4Z"/>
+                    </svg>
+                  </span>
+                  <span class="post__meta">@elise.fontaine · 9 mars</span>
+                </div>
+
+                <svg class="post__net" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true" focusable="false">
+                  <path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-3.9-.9L3 21l1.9-5.1A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5Z"/>
+                </svg>
+              </header>
+
+              <p class="post__text">
+                « Ce qui me touche, c'est la disponibilité : une permanence en bas de
+                chez moi, des élus qui répondent aux messages, et cette manière
+                d'écouter avant de promettre. Ma mère, 72 ans, a eu une réponse
+                en 48 h sur son dossier de résidence. »
+              </p>
+
+              <figure class="post__shot" data-file="images/temoignage-03.png">
+                <img src="images/temoignage-03.png"
+                     alt="Capture d'écran de la publication d'Élise Fontaine"
+                     loading="lazy" decoding="async">
+              </figure>
+
+              <footer class="post__actions">
+                <span class="post__action">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                       aria-hidden="true" focusable="false">
+                    <path d="M20.8 5.6a5.4 5.4 0 0 0-7.7 0L12 6.7l-1.1-1.1a5.4 5.4 0 1 0-7.7 7.7l8.8 8.8 8.8-8.8a5.4 5.4 0 0 0 0-7.7Z"/>
+                  </svg>
+                  176
+                </span>
+                <span class="post__action">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                       aria-hidden="true" focusable="false">
+                    <path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-3.9-.9L3 21l1.9-5.1A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5Z"/>
+                  </svg>
+                  29
+                </span>
+                <span class="post__action">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                       aria-hidden="true" focusable="false">
+                    <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/>
+                    <path d="M16 6l-4-4-4 4"/>
+                    <path d="M12 2v14"/>
+                  </svg>
+                  44
+                </span>
+              </footer>
+
+            </article>
+          </li>
+
+          <!-- ================= SLIDE 04 ================= -->
+          <li class="carousel__slide">
+            <article class="post">
+
+              <header class="post__head">
+                <span class="post__avatar" aria-hidden="true">TN</span>
+
+                <div class="post__id">
+                  <span class="post__name">
+                    Thomas N'Guessan
+                    <svg class="post__verified" viewBox="0 0 24 24"
+                         aria-label="Compte vérifié" role="img" focusable="false">
+                      <path fill="currentColor" d="m12 1.7 2.7 2.1 3.4-.3.9 3.3 2.8 2-1.4 3.2 1.4 3.2-2.8 2-.9 3.3-3.4-.3L12 22.3l-2.7-2.1-3.4.3-.9-3.3-2.8-2 1.4-3.2-1.4-3.2 2.8-2 .9-3.3 3.4.3L12 1.7Z"/>
+                      <path class="check" d="m8.1 12.3 2.5 2.5 5.2-5.4 1.4 1.4-6.6 6.8-3.9-3.9 1.4-1.4Z"/>
+                    </svg>
+                  </span>
+                  <span class="post__meta">@tnguessan · 6 mars</span>
+                </div>
+
+                <svg class="post__net" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true" focusable="false">
+                  <path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-3.9-.9L3 21l1.9-5.1A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5Z"/>
+                </svg>
+              </header>
+
+              <p class="post__text">
+                « Commerçant depuis onze ans dans le centre-ville, j'attendais le plan
+                pour les petits commerces. Les mesures annoncées vont dans le bon sens,
+                et surtout elles sont financées. C'est la différence avec les promesses
+                habituelles. »
+              </p>
+
+              <figure class="post__shot" data-file="images/temoignage-04.png">
+                <img src="images/temoignage-04.png"
+                     alt="Capture d'écran de la publication de Thomas N'Guessan"
+                     loading="lazy" decoding="async">
+              </figure>
+
+              <footer class="post__actions">
+                <span class="post__action">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                       aria-hidden="true" focusable="false">
+                    <path d="M20.8 5.6a5.4 5.4 0 0 0-7.7 0L12 6.7l-1.1-1.1a5.4 5.4 0 1 0-7.7 7.7l8.8 8.8 8.8-8.8a5.4 5.4 0 0 0 0-7.7Z"/>
+                  </svg>
+                  391
+                </span>
+                <span class="post__action">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                       aria-hidden="true" focusable="false">
+                    <path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-3.9-.9L3 21l1.9-5.1A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5Z"/>
+                  </svg>
+                  58
+                </span>
+                <span class="post__action">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                       aria-hidden="true" focusable="false">
+                    <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/>
+                    <path d="M16 6l-4-4-4 4"/>
+                    <path d="M12 2v14"/>
+                  </svg>
+                  97
+                </span>
+              </footer>
+
+            </article>
+          </li>
+
+          <!-- ================= SLIDE 05 ================= -->
+          <li class="carousel__slide">
+            <article class="post">
+
+              <header class="post__head">
+                <span class="post__avatar" aria-hidden="true">SO</span>
+
+                <div class="post__id">
+                  <span class="post__name">
+                    Sandrine Okoye
+                    <svg class="post__verified" viewBox="0 0 24 24"
+                         aria-label="Compte vérifié" role="img" focusable="false">
+                      <path fill="currentColor" d="m12 1.7 2.7 2.1 3.4-.3.9 3.3 2.8 2-1.4 3.2 1.4 3.2-2.8 2-.9 3.3-3.4-.3L12 22.3l-2.7-2.1-3.4.3-.9-3.3-2.8-2 1.4-3.2-1.4-3.2 2.8-2 .9-3.3 3.4.3L12 1.7Z"/>
+                      <path class="check" d="m8.1 12.3 2.5 2.5 5.2-5.4 1.4 1.4-6.6 6.8-3.9-3.9 1.4-1.4Z"/>
+                    </svg>
+                  </span>
+                  <span class="post__meta">@sandrine.ok · 3 mars</span>
+                </div>
+
+                <svg class="post__net" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true" focusable="false">
+                  <path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-3.9-.9L3 21l1.9-5.1A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5Z"/>
+                </svg>
+              </header>
+
+              <p class="post__text">
+                « Deux heures de débat dans la salle des fêtes, debout, sans langue de
+                bois. J'ai posé une question sur la cantine scolaire, j'ai reçu une
+                réponse détaillée le lendemain matin. Ce niveau d'attention,
+                ça change tout. »
+              </p>
+
+              <figure class="post__shot" data-file="images/temoignage-05.png">
+                <img src="images/temoignage-05.png"
+                     alt="Capture d'écran de la publication de Sandrine Okoye"
+                     loading="lazy" decoding="async">
+              </figure>
+
+              <footer class="post__actions">
+                <span class="post__action">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                       aria-hidden="true" focusable="false">
+                    <path d="M20.8 5.6a5.4 5.4 0 0 0-7.7 0L12 6.7l-1.1-1.1a5.4 5.4 0 1 0-7.7 7.7l8.8 8.8 8.8-8.8a5.4 5.4 0 0 0 0-7.7Z"/>
+                  </svg>
+                  203
+                </span>
+                <span class="post__action">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                       aria-hidden="true" focusable="false">
+                    <path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-3.9-.9L3 21l1.9-5.1A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5Z"/>
+                  </svg>
+                  41
+                </span>
+                <span class="post__action">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                       aria-hidden="true" focusable="false">
+                    <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/>
+                    <path d="M16 6l-4-4-4 4"/>
+                    <path d="M12 2v14"/>
+                  </svg>
+                  55
+                </span>
+              </footer>
+
+            </article>
+          </li>
+
+        </ul>
+      </div>
+
+
+    </div>
+  </section>
+</div>
+
+<div class="sc sc--galerie" id="galerie">
+<!-- Section GALERIE -->
+  <section class="gallery" aria-labelledby="galleryTitle">
+    <header class="gallery__header">
+      <h2 class="gallery__title" id="galleryTitle">Galerie</h2>
+    </header>
+
+    <!-- Carrousel multi-slides -->
+    <div class="carousel" id="gallery-carousel" aria-roledescription="carrousel" aria-label="Galerie de photos">
+      <div class="carousel__viewport">
+        <div class="carousel__track" id="carouselTrack">
+          <!-- 7 photos -->
+          <figure class="carousel__slide" data-index="0" tabindex="0" role="button"
+                  aria-label="Agrandir la photo 1">
+            <img src="images/Galerie/gal1.webp" alt="" loading="lazy" />
+          </figure>
+          <figure class="carousel__slide" data-index="1" tabindex="0" role="button"
+                  aria-label="Agrandir la photo 2">
+            <img src="images/Galerie/gal2.webp" alt="" loading="lazy" />
+          </figure>
+          <figure class="carousel__slide" data-index="2" tabindex="0" role="button"
+                  aria-label="Agrandir la photo 3">
+            <img src="images/Galerie/gal3.webp" alt="" loading="lazy" />
+          </figure>
+          <figure class="carousel__slide" data-index="3" tabindex="0" role="button"
+                  aria-label="Agrandir la photo 4">
+            <img src="images/Galerie/gal4.webp" alt="" loading="lazy" />
+          </figure>
+          <figure class="carousel__slide" data-index="4" tabindex="0" role="button"
+                  aria-label="Agrandir la photo 5">
+            <img src="images/Galerie/gal5.webp" alt="" loading="lazy" />
+          </figure>
+          <figure class="carousel__slide" data-index="5" tabindex="0" role="button"
+                  aria-label="Agrandir la photo 6">
+            <img src="images/Galerie/gal6.webp" alt="" loading="lazy" />
+          </figure>
+          <figure class="carousel__slide" data-index="6" tabindex="0" role="button"
+                  aria-label="Agrandir la photo 7">
+            <img src="images/Galerie/gal7.webp" alt="" loading="lazy" />
+          </figure>
+        </div>
+      </div>
+
+      <!-- Flèches de navigation -->
+      <button class="carousel__btn carousel__btn--prev" id="prevBtn" type="button"
+              aria-label="Photo précédente">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </button>
+      <button class="carousel__btn carousel__btn--next" id="nextBtn" type="button"
+              aria-label="Photo suivante">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 6l6 6-6 6"/>
+        </svg>
+      </button>
+
+      <!-- Indicateurs -->
+      <div class="carousel__dots" role="tablist" aria-label="Sélection d'un groupe de photos"></div>
+    </div>
+  </section>
+
+  <!-- Modal d'agrandissement -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true"
+       aria-label="Agrandissement de la photo" aria-hidden="true">
+    <div class="modal__content">
+      <img class="modal__image" id="modalImage" src="" alt="" />
+
+      <button class="modal__nav modal__nav--prev" id="modalPrev" type="button"
+              aria-label="Photo précédente">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </button>
+
+      <button class="modal__nav modal__nav--next" id="modalNext" type="button"
+              aria-label="Photo suivante">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 6l6 6-6 6"/>
+        </svg>
+      </button>
+
+      <button class="modal__close" id="modalClose" type="button" aria-label="Fermer l'agrandissement">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="modal__counter" id="modalCounter" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<div class="sc sc--participer" id="participer">
+<div class="participer-wrap">
+
+  <!-- HEADER -->
+  <div class="section-header">
+    <div class="section-title">
+      <div class="badge">P</div>
+      <div>
+        <h2>PARTICIPER</h2>
+        <p>Rejoignez la campagne en quelques étapes</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRILLE 3 PARTIES -->
+  <form id="participerForm" novalidate>
+    <div class="participer-grid">
+
+      <!-- ========== PARTIE 1/2 : Situation électorale ========== -->
+      <section class="card" id="card2">
+        <h3><span class="num">1</span> Votre situation électorale</h3>
+        <p class="subtitle">Répondez à chaque question</p>
+
+        <div class="card-scroll">
+          <div class="question" data-group="q2">
+            <div class="q-label">
+              <span class="bullet">1</span>
+              <span>Avez-vous une carte électorale ?</span>
+            </div>
+            <div class="options">
+              <label class="opt"><input type="radio" name="q2" value="oui" required /><span>Oui</span></label>
+              <label class="opt"><input type="radio" name="q2" value="non" required /><span>Non</span></label>
+            </div>
+          </div>
+
+          <div class="question" data-group="q1">
+            <div class="q-label">
+              <span class="bullet">2</span>
+              <span>Avez-vous voté à la dernière élection présidentielle ?</span>
+            </div>
+            <div class="options">
+              <label class="opt"><input type="radio" name="q1" value="oui" required /><span>Oui</span></label>
+              <label class="opt"><input type="radio" name="q1" value="non" required /><span>Non</span></label>
+            </div>
+          </div>
+
+          <div class="question" data-group="q3">
+            <div class="q-label">
+              <span class="bullet">3</span>
+              <span>Êtes-vous encarté(e) dans un parti autre que le PCRN ?</span>
+            </div>
+            <div class="options">
+              <label class="opt"><input type="radio" name="q3" value="oui" required /><span>Oui</span></label>
+              <label class="opt"><input type="radio" name="q3" value="non" required /><span>Non</span></label>
+              <label class="opt"><input type="radio" name="q3" value="aucun" required /><span>Aucun</span></label>
+            </div>
+          </div>
+
+          <div class="question" data-group="age">
+            <div class="q-label">
+              <span class="bullet">4</span>
+              <span>Quelle est votre tranche d'âge ?</span>
+            </div>
+            <div class="options">
+              <label class="opt"><input type="radio" name="age" value="21-35" required /><span>21-35</span></label>
+              <label class="opt"><input type="radio" name="age" value="36-50" required /><span>36-50</span></label>
+              <label class="opt"><input type="radio" name="age" value="51-75" required /><span>51-75</span></label>
+              <label class="opt"><input type="radio" name="age" value="75-100" required /><span>75-100</span></label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== PARTIE 2/2 : Engagement ========== -->
+      <section class="card" id="card3">
+        <h3><span class="num">2</span> Votre engagement</h3>
+        <p class="subtitle">Dites-nous comment vous souhaitez participer</p>
+
+        <div class="card-scroll">
+          <div class="question" data-group="q4">
+            <div class="q-label">
+              <span class="bullet">5</span>
+              <span>Souhaitez-vous participer à ma campagne ?</span>
+            </div>
+            <div class="options">
+              <label class="opt"><input type="radio" name="q4" value="militant" /><span>Militant</span></label>
+              <label class="opt"><input type="radio" name="q4" value="scrutateur" /><span>Scrutateur</span></label>
+              <label class="opt"><input type="radio" name="q4" value="benevole" /><span>Bénévole</span></label>
+              <label class="opt"><input type="radio" name="q4" value="non" /><span>Non</span></label>
+            </div>
+          </div>
+
+          <div class="question" data-group="q5">
+            <div class="q-label">
+              <span class="bullet">6</span>
+              <span>Quel sujet vous préoccupe le plus pour cette campagne ? (3 maximum)</span>
+            </div>
+            <div class="options">
+              <label class="opt"><input type="checkbox" name="q5" value="sante" /><span>Santé</span></label>
+              <label class="opt"><input type="checkbox" name="q5" value="education" /><span>Éducation</span></label>
+              <label class="opt"><input type="checkbox" name="q5" value="economie" /><span>Économie</span></label>
+              <label class="opt"><input type="checkbox" name="q5" value="emploi" /><span>Emploi</span></label>
+              <label class="opt"><input type="checkbox" name="q5" value="vie_chere" /><span>Vie chère</span></label>
+              <label class="opt"><input type="checkbox" name="q5" value="infrastructure" /><span>Infrastructure</span></label>
+              <label class="opt"><input type="checkbox" name="q5" value="securite" /><span>Sécurité</span></label>
+            </div>
+            <p class="subject-hint" id="subjectHint" aria-live="polite">3 sujets maximum.</p>
+          </div>
+
+          <div class="question" data-group="q6">
+            <div class="q-label">
+              <span class="bullet">7</span>
+              <span>D'après vous, que dois-je améliorer dans ma campagne ?</span>
+            </div>
+            <div class="char-input-wrap">
+              <input
+                type="text"
+                id="amelioration"
+                name="amelioration"
+                maxlength="25"
+                placeholder="Votre suggestion..."
+              />
+              <span class="char-counter" id="charCounter">0/25</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Progression -->
+    <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button type="button" class="btn btn-ghost" id="resetBtn">Réinitialiser</button>
+      <button type="button" class="btn btn-primary" id="openFormBtn">
+        Envoyer ma participation
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <!-- Modale : informations personnelles -->
+    <div class="participer-modal" id="participer-modal" role="dialog" aria-modal="true"
+         aria-labelledby="participer-modal-title" aria-hidden="true">
+      <div class="participer-modal__panel">
+        <button type="button" class="participer-modal__close" id="participerModalClose"
+                aria-label="Fermer la fenêtre">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+
+        <h3 class="participer-modal__title" id="participer-modal-title">Vos informations</h3>
+        <p class="participer-modal__intro">Obligatoire avant envoi.</p>
+
+        <div class="form-horizontal">
+          <div class="field">
+            <label for="nom">Nom</label>
+            <input type="text" id="nom" name="nom" placeholder="Ex: Kouassi" required />
+          </div>
+          <div class="field">
+            <label for="prenoms">Prénoms</label>
+            <input type="text" id="prenoms" name="prenoms" placeholder="Ex: Aya Marie" required />
+          </div>
+          <div class="field">
+            <label for="region">Région</label>
+            <select id="region" name="region" required>
+              <option value="" disabled selected>Sélectionnez une région</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ville">Ville</label>
+            <select id="ville" name="ville" required disabled>
+              <option value="" disabled selected>Sélectionnez d'abord une région</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="telephone">Téléphone</label>
+            <div class="phone-row">
+              <select id="indicatif" aria-label="Indicatif pays"></select>
+              <input type="tel" id="telephone" name="telephone" placeholder="6XX XX XX XX" inputmode="tel" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="exemple@mail.com" required />
+          </div>
+
+          <div class="consent">
+            <input type="checkbox" id="consent" name="consent" required />
+            <label for="consent">J'accepte les règles de confidentialité.</label>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary" id="submitBtn">
+            Envoyer ma participation
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<div class="sc sc--footer">
+<footer class="site-footer">
+  <div class="footer-inner">
+
+    <!-- ====== BLOC HAUT : infos entreprise + abonnement ====== -->
+    <div class="footer-top">
+
+      <!-- Colonne gauche -->
+      <div class="footer-col footer-col--left">
+        <div class="brand-lockup">
+          <span class="brand-variant brand-variant--dark">
+            <img class="brand-img" src="../../../Images/l0g0/S0S0_whatsapp_vert_200x200.png" alt="SOSO_" width="56" height="56" decoding="async">
+            <span class="brand-name">LIBII SOSO NOWA</span>
+          </span>
+          <span class="brand-variant brand-variant--light">
+            <img class="brand-img" src="../../../Images/l0g0/SISI_couv_whatsapp_clair_200x200.png" alt="SISI_" width="56" height="56" decoding="async">
+            <span class="brand-name">LIBII SISI NOWA</span>
+          </span>
+        </div>
+
+        <p class="brand-desc">
+          Candidat a l'election legislative 2027 - DOUALA 5e.
+        </p>
+
+        <div class="contact-blocks" id="contact">
+          <!-- Téléphone -->
+          <div class="contact-item">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+              </svg>
+            </span>
+            <div>
+              <span class="contact-label">Une question ?</span>
+              <a class="contact-value" href="tel:6794372766">679-437-2766</a>
+            </div>
+          </div>
+
+          <!-- E-mail -->
+          <div class="contact-item">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+            </span>
+            <div>
+              <span class="contact-label">Contactez-nous à</span>
+              <a class="contact-value" href="mailto:support@moncandidat.net">support@moncandidat.net</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Colonne droite -->
+      <div class="footer-col footer-col--right">
+        <h3 class="newsletter-title">S'abonner</h3>
+        <p class="newsletter-text">
+          Restez informé des réductions, des offres et des événements.
+          Désabonnez-vous à tout moment.
+        </p>
+
+        <!-- Formulaire d'abonnement -->
+        <form class="newsletter-form" id="newsletter-form" novalidate>
+          <input type="email" id="newsletter-email" placeholder="Entrez votre email"
+                 aria-label="Adresse e-mail" required>
+          <button type="submit">ENVOYER</button>
+        </form>
+        <p class="newsletter-success" id="newsletter-success" role="status" hidden>
+          Merci ! Votre inscription est confirmée.
+        </p>
+
+        <!-- Réseaux sociaux -->
+        <div class="social-row">
+          <a href="#" class="social-btn social-btn--whatsapp" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.2-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.424 7.442h-.001a9.87 9.87 0 01-2.98-.488l-.214-.128-2.218.582.592-2.163-.14-.222a9.86 9.86 0 01-1.526-5.26c.002-5.448 4.44-9.886 9.889-9.886a9.82 9.82 0 016.988 2.898 9.83 9.83 0 012.893 6.994c-.003 5.448-4.44 9.886-9.884 9.886m8.413-18.297A11.82 11.82 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 00-3.48-8.413z"/></svg>
+          </a>
+          <a href="#" class="social-btn social-btn--telegram" aria-label="Telegram">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          </a>
+          <a href="#" class="social-btn social-btn--facebook" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h2.802v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="#" class="social-btn social-btn--x" aria-label="X">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" class="social-btn social-btn--instagram" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+          <a href="#" class="social-btn social-btn--linkedin" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <hr class="footer-divider">
+
+    <!-- ====== BLOC MILIEU : paiements + sécurité ====== -->
+    <div class="footer-mid">
+
+      <div class="payments">
+        <span class="mid-label">Moyens de paiement acceptés</span>
+        <div class="payment-icons">
+          <span class="pay-logo" role="img" aria-label="MTN MoMo">
+            <svg viewBox="0 0 92 30" aria-hidden="true" focusable="false">
+              <rect width="92" height="30" rx="6" fill="#FFCC00"/>
+              <ellipse cx="17" cy="15" rx="12" ry="7" fill="none" stroke="#111111" stroke-width="1.8"/>
+              <text x="17" y="18.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#111111">MTN</text>
+              <text x="34" y="20" font-size="12" font-weight="800" fill="#111111">MoMo</text>
+            </svg>
+          </span>
+          <span class="pay-logo" role="img" aria-label="Orange Money">
+            <svg viewBox="0 0 118 30" aria-hidden="true" focusable="false">
+              <rect width="118" height="30" rx="6" fill="#FF7900"/>
+              <text x="10" y="20" font-size="12" font-weight="800" fill="#ffffff">orange</text>
+              <text x="59" y="20" font-size="12" font-weight="800" fill="#ffffff">Money</text>
+            </svg>
+          </span>
+          <span class="pay-logo" role="img" aria-label="PayPal">
+            <svg viewBox="0 0 86 30" aria-hidden="true" focusable="false">
+              <rect width="86" height="30" rx="6" fill="#ffffff" stroke="#d9e2ec"/>
+              <text x="43" y="20" text-anchor="middle" font-size="13" font-style="italic" font-weight="800"><tspan fill="#003087">Pay</tspan><tspan fill="#0079C1">Pal</tspan></text>
+            </svg>
+          </span>
+          <span class="pay-logo" role="img" aria-label="Compte bancaire">
+            <svg viewBox="0 0 132 30" aria-hidden="true" focusable="false">
+              <rect width="132" height="30" rx="6" fill="#ffffff" stroke="#d9e2ec"/>
+              <g fill="none" stroke="#0C1B33" stroke-width="1.6" stroke-linecap="round">
+                <path d="M20 6l14 9H6z"/>
+                <path d="M10 27V17m5 10V17m5 10V17m5 10V17"/>
+                <path d="M6 27h28"/>
+              </g>
+              <text x="40" y="20" font-size="10" font-weight="700" fill="#0C1B33">Compte bancaire</text>
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      <div class="security">
+        <span class="mid-label">Sécurité garantie</span>
+        <div class="security-items">
+          <span class="sec-item">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+            SSL 256-bit encrypted
+          </span>
+          <span class="sec-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l7 3v5c0 5-3 9.5-7 11-4-1.5-7-6-7-11V5l7-3z"/>
+              <path d="M9 11.5l2 2 4-4.5"/>
+            </svg>
+            PCI DSS compliant
+          </span>
+          <span class="sec-item">
+            <span class="badge-3d">3D</span>
+            Secure pay
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="footer-divider">
+
+    <!-- ====== BLOC BAS : liens légaux + copyright ====== -->
+    <div class="footer-bottom">
+      <nav class="legal-links" aria-label="Liens légaux">
+        <a href="#">À propos</a>
+        <a href="#">Contact</a>
+        <a href="#">Plan du site</a>
+        <a href="#">Conditions</a>
+      </nav>
+      <p class="copyright">© 2000-2025. Tous droits réservés.</p>
+    </div>
+
+  </div>
+</footer>
+</div>
+
+<!-- Modale Soutenir -->
+<div class="support-modal" id="support-modal" role="dialog" aria-modal="true" aria-labelledby="support-modal-title" aria-hidden="true">
+  <div class="support-modal__panel">
+    <button class="support-modal__close" id="support-close" type="button" aria-label="Fermer la fenêtre de soutien">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+      </svg>
+    </button>
+
+    <h2 class="support-modal__title" id="support-modal-title">Soutenir la campagne</h2>
+    <p class="support-modal__intro">Choisissez un moyen de paiement, puis envoyez-nous votre reçu de dépôt.</p>
+
+    <ul class="support-modal__methods">
+      <li class="support-method" data-support="orangeMoney"></li>
+      <li class="support-method" data-support="mtnMoney"></li>
+      <li class="support-method" data-support="paypal"></li>
+      <li class="support-method" data-support="bank"></li>
+    </ul>
+
+    <p class="support-modal__receipt">Envoyez votre reçu de dépôt ici</p>
+
+    <a class="support-modal__whatsapp" id="support-whatsapp" href="https://wa.me/" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+        <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35Z"/>
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91S17.5 2 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.36c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.21-8.24 8.21Z"/>
+      </svg>
+      Envoyer mon reçu sur WhatsApp
+    </a>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
