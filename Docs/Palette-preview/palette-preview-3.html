@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palette preview 3 — PURS / MP3 / MRC</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:#101014;color:#eee;padding:28px}
+h1{font-size:20px;margin:0 0 4px}.sub{color:#999;margin:0 0 24px;font-size:13px}
+.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:22px}
+/* PURS = base */
+.model{--primary:#1D4ED8;--secondary:#38BDF8;--danger:#FACC15;--bg:#0A1424;--bg-elev:#12203A;--card:rgba(18,32,58,.92);--text:#F4F8FF;--muted:#9FB3CE;--border:rgba(56,189,248,.18);--border-strong:rgba(56,189,248,.36);--hover:rgba(29,78,216,.18);--grad:linear-gradient(100deg,#1D4ED8 0%,#38BDF8 55%,#FACC15 100%);--header:rgba(10,20,36,.84)}
+.model.light{--bg:#FFFFFF;--bg-elev:#F5F9FF;--card:rgba(255,255,255,.94);--text:#0C1B33;--muted:#566A85;--border:rgba(12,27,51,.10);--border-strong:rgba(29,78,216,.24);--hover:rgba(29,78,216,.08);--grad:linear-gradient(100deg,#1E40AF 0%,#0284C7 55%,#CA8A04 100%);--header:rgba(255,255,255,.88)}
+.model.MP3{--primary:#FACC15;--secondary:#16A34A;--danger:#DC2626;--bg:#12120A;--bg-elev:#1C1C10;--card:rgba(28,28,16,.92);--text:#FBFBF2;--muted:#B5B598;--border:rgba(250,204,21,.16);--border-strong:rgba(250,204,21,.34);--hover:rgba(250,204,21,.12);--grad:linear-gradient(100deg,#FACC15 0%,#16A34A 60%,#DC2626 100%);--header:rgba(18,18,10,.84)}
+.model.MP3.light{--bg:#FFFDF3;--bg-elev:#FFFFFF;--card:rgba(255,255,255,.94);--text:#1C1B0A;--muted:#6B6A4E;--border:rgba(28,27,10,.10);--border-strong:rgba(28,27,10,.20);--hover:rgba(202,138,4,.10);--grad:linear-gradient(100deg,#CA8A04 0%,#15803D 60%,#B91C1C 100%);--header:rgba(255,253,243,.88)}
+.model.MRC{--primary:#38BDF8;--secondary:#16A34A;--danger:#0369A1;--bg:#08141A;--bg-elev:#0F2030;--card:rgba(15,32,48,.92);--text:#F2F8FD;--muted:#9BB3C7;--border:rgba(56,189,248,.18);--border-strong:rgba(56,189,248,.36);--hover:rgba(56,189,248,.14);--grad:linear-gradient(100deg,#38BDF8 0%,#16A34A 55%,#E2E8F0 100%);--header:rgba(8,20,26,.84)}
+.model.MRC.light{--bg:#FFFFFF;--bg-elev:#F5FAFD;--card:rgba(255,255,255,.94);--text:#0C2230;--muted:#51697A;--border:rgba(12,34,48,.10);--border-strong:rgba(56,189,248,.30);--hover:rgba(56,189,248,.10);--grad:linear-gradient(100deg,#0284C7 0%,#15803D 55%,#64748B 100%);--header:rgba(255,255,255,.90)}
+.panel{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}.tag{font-size:13px;font-weight:800;margin:0 0 8px;color:#ccc}.tag em{font-style:normal;color:#888;font-weight:500}.stack{display:flex;flex-direction:column;gap:10px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.screen{background:var(--bg);color:var(--text)}.hdr{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--header);border-bottom:1px solid var(--border);backdrop-filter:blur(6px)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px}.mark{width:26px;height:26px;border-radius:8px;background:var(--grad);color:var(--bg);display:grid;place-items:center;font-size:10px;font-weight:900}
+.navlink{font-size:11.5px;color:var(--muted);padding:4px 8px;border-radius:7px}.navlink.on{color:var(--primary);background:var(--hover);font-weight:700}
+.body{padding:14px;display:flex;flex-direction:column;gap:12px}.hero{border-radius:12px;padding:14px;background:linear-gradient(135deg,var(--bg-elev),transparent),var(--bg-elev);border:1px solid var(--border);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -20% -60% 40%;height:120px;background:radial-gradient(closest-side,color-mix(in srgb,var(--secondary) 28%,transparent),transparent)}
+.h1{font-size:16px;font-weight:900;margin:0 0 4px}.h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}.p{font-size:11px;color:var(--muted);margin:0}
+.btn{font-size:11.5px;font-weight:800;padding:7px 12px;border-radius:9px;border:1px solid transparent}.btn.p{background:var(--primary);color:#05130A}.btn.s{background:var(--secondary);color:#1A1202}.btn.d{background:var(--danger);color:#fff}.btn.g{background:transparent;border-color:var(--border-strong);color:var(--text)}
+.model.PURS .btn.p{color:#FFFFFF}.model.PURS .btn.s{color:#05202E}.model.PURS .btn.d{color:#1A1202}
+.model.MP3 .btn.p{color:#1A1202}.model.MP3 .btn.s{color:#F2FFF5}
+.model.MRC .btn.p{color:#05202E}.model.MRC .btn.s{color:#F2FFF5}.model.MRC .btn.d{color:#FFFFFF}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px 10px}.stat b{display:block;font-size:15px}.stat:nth-child(1) b{color:var(--primary)}.stat:nth-child(2) b{color:var(--secondary)}.stat:nth-child(3) b{color:var(--danger)}.stat small{font-size:9.5px;color:var(--muted)}
+.badge{font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:999px}.badge.s{background:var(--secondary);color:#1A1202}.badge.d{background:color-mix(in srgb,var(--danger) 16%,transparent);color:var(--danger);border:1px solid color-mix(in srgb,var(--danger) 40%,transparent)}.badge.p{background:color-mix(in srgb,var(--primary) 16%,transparent);color:var(--primary);border:1px solid color-mix(in srgb,var(--primary) 40%,transparent)}
+.model.PURS .badge.s{color:#05202E}.model.PURS .badge.d{color:#B45309;border-color:color-mix(in srgb,var(--danger) 55%,transparent)}
+.model.MP3 .badge.s{color:#F2FFF5}
+.model.MRC .badge.s{color:#F2FFF5}.model.MRC .badge.d{color:#7DD3FC}
+.bars{display:flex;align-items:flex-end;gap:5px;height:46px;padding:6px 8px;background:var(--card);border:1px solid var(--border);border-radius:10px}.bars i{flex:1;border-radius:3px 3px 0 0}.legend{display:flex;gap:10px;font-size:9.5px;color:var(--muted)}.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px}
+.field{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted)}.field input{flex:1;background:var(--bg-elev);border:1px solid var(--border-strong);color:var(--text);border-radius:8px;padding:6px 8px;font-size:10.5px}.pwdbar{height:5px;border-radius:99px;width:60px;background:linear-gradient(90deg,var(--danger),var(--secondary),var(--primary))}
+</style></head><body>
+<h1>Palettes des partis</h1>
+<p class="sub">3 directions par parti (clair + sombre). Réponds PURS, MP3 ou MRC.</p>
+<div class="models">
+
+  <div><p class="tag">PURS · Bleu foncé / Bleu ciel / Jaune <em>— institutionnel</em></p><div class="stack">
+    <div class="panel"><div class="screen model PURS"><div class="hdr"><div class="brand"><span class="mark">MC</span>MonCandidat</div><div class="row"><span class="navlink on">Accueil</span><span class="navlink">Programme</span><span class="navlink">Agenda</span></div></div>
+    <div class="body"><div class="hero"><h2 class="h1">Ensemble, <span>pour Douala</span></h2><p class="p">Une campagne de proximité, un programme clair.</p></div>
+    <div class="row"><span class="btn p">Rejoindre</span><span class="btn s">Découvrir</span><span class="btn d">Urgent</span><span class="btn g">Contact</span></div>
+    <div class="stats"><div class="stat"><b>3 200</b><small>Bénévoles</small></div><div class="stat"><b>12 450</b><small>Visiteurs</small></div><div class="stat"><b>4 620</b><small>Participants</small></div></div>
+    <div class="row"><span class="badge p">Agenda</span><span class="badge s">Meeting</span><span class="badge d">Annulé</span></div>
+    <div class="bars"><i style="height:35%;background:var(--primary)"></i><i style="height:55%;background:var(--secondary)"></i><i style="height:80%;background:var(--primary)"></i><i style="height:45%;background:var(--danger)"></i><i style="height:65%;background:var(--secondary)"></i><i style="height:90%;background:var(--primary)"></i></div>
+    <div class="legend"><span><i style="background:var(--primary)"></i>Bleu foncé</span><span><i style="background:var(--secondary)"></i>Bleu ciel</span><span><i style="background:var(--danger)"></i>Jaune</span></div>
+    <div class="field"><span>Mot de passe</span><input type="password" value="••••••••"><div class="pwdbar"></div></div></div></div></div>
+    <div class="panel"><div class="screen model PURS light"><div class="hdr"><div class="brand"><span class="mark">MC</span>MonCandidat</div><div class="row"><span class="navlink on">Accueil</span><span class="navlink">Programme</span></div></div>
+    <div class="body"><div class="hero"><h2 class="h1">Ensemble, <span>pour Douala</span></h2><p class="p">Une campagne de proximité, un programme clair.</p></div>
+    <div class="row"><span class="btn p">Rejoindre</span><span class="btn s">Découvrir</span><span class="btn d">Urgent</span><span class="btn g">Contact</span></div>
+    <div class="stats"><div class="stat"><b>3 200</b><small>Bénévoles</small></div><div class="stat"><b>12 450</b><small>Visiteurs</small></div><div class="stat"><b>4 620</b><small>Participants</small></div></div>
+    <div class="row"><span class="badge p">Agenda</span><span class="badge s">Meeting</span><span class="badge d">Annulé</span></div>
+    <div class="bars"><i style="height:35%;background:var(--primary)"></i><i style="height:55%;background:var(--secondary)"></i><i style="height:80%;background:var(--primary)"></i><i style="height:45%;background:var(--danger)"></i><i style="height:65%;background:var(--secondary)"></i><i style="height:90%;background:var(--primary)"></i></div></div></div></div>
+  </div></div>
+
+  <div><p class="tag">MP3 · Jaune fort / Vert / Rouge <em>— énergique</em></p><div class="stack">
+    <div class="panel"><div class="screen model MP3"><div class="hdr"><div class="brand"><span class="mark">MC</span>MonCandidat</div><div class="row"><span class="navlink on">Accueil</span><span class="navlink">Programme</span><span class="navlink">Agenda</span></div></div>
+    <div class="body"><div class="hero"><h2 class="h1">Ensemble, <span>pour Douala</span></h2><p class="p">Une campagne de proximité, un programme clair.</p></div>
+    <div class="row"><span class="btn p">Rejoindre</span><span class="btn s">Découvrir</span><span class="btn d">Urgent</span><span class="btn g">Contact</span></div>
+    <div class="stats"><div class="stat"><b>3 200</b><small>Bénévoles</small></div><div class="stat"><b>12 450</b><small>Visiteurs</small></div><div class="stat"><b>4 620</b><small>Participants</small></div></div>
+    <div class="row"><span class="badge p">Agenda</span><span class="badge s">Meeting</span><span class="badge d">Annulé</span></div>
+    <div class="bars"><i style="height:35%;background:var(--primary)"></i><i style="height:55%;background:var(--secondary)"></i><i style="height:80%;background:var(--primary)"></i><i style="height:45%;background:var(--danger)"></i><i style="height:65%;background:var(--secondary)"></i><i style="height:90%;background:var(--primary)"></i></div>
+    <div class="legend"><span><i style="background:var(--primary)"></i>Jaune</span><span><i style="background:var(--secondary)"></i>Vert</span><span><i style="background:var(--danger)"></i>Rouge</span></div>
+    <div class="field"><span>Mot de passe</span><input type="password" value="••••••••"><div class="pwdbar"></div></div></div></div></div>
+    <div class="panel"><div class="screen model MP3 light"><div class="hdr"><div class="brand"><span class="mark">MC</span>MonCandidat</div><div class="row"><span class="navlink on">Accueil</span><span class="navlink">Programme</span></div></div>
+    <div class="body"><div class="hero"><h2 class="h1">Ensemble, <span>pour Douala</span></h2><p class="p">Une campagne de proximité, un programme clair.</p></div>
+    <div class="row"><span class="btn p">Rejoindre</span><span class="btn s">Découvrir</span><span class="btn d">Urgent</span><span class="btn g">Contact</span></div>
+    <div class="stats"><div class="stat"><b>3 200</b><small>Bénévoles</small></div><div class="stat"><b>12 450</b><small>Visiteurs</small></div><div class="stat"><b>4 620</b><small>Participants</small></div></div>
+    <div class="row"><span class="badge p">Agenda</span><span class="badge s">Meeting</span><span class="badge d">Annulé</span></div>
+    <div class="bars"><i style="height:35%;background:var(--primary)"></i><i style="height:55%;background:var(--secondary)"></i><i style="height:80%;background:var(--primary)"></i><i style="height:45%;background:var(--danger)"></i><i style="height:65%;background:var(--secondary)"></i><i style="height:90%;background:var(--primary)"></i></div></div></div></div>
+  </div></div>
+
+  <div><p class="tag">MRC · Bleu ciel / Vert / Blanc <em>— fédérateur</em></p><div class="stack">
+    <div class="panel"><div class="screen model MRC"><div class="hdr"><div class="brand"><span class="mark">MC</span>MonCandidat</div><div class="row"><span class="navlink on">Accueil</span><span class="navlink">Programme</span><span class="navlink">Agenda</span></div></div>
+    <div class="body"><div class="hero"><h2 class="h1">Ensemble, <span>pour Douala</span></h2><p class="p">Une campagne de proximité, un programme clair.</p></div>
+    <div class="row"><span class="btn p">Rejoindre</span><span class="btn s">Découvrir</span><span class="btn d">Urgent</span><span class="btn g">Contact</span></div>
+    <div class="stats"><div class="stat"><b>3 200</b><small>Bénévoles</small></div><div class="stat"><b>12 450</b><small>Visiteurs</small></div><div class="stat"><b>4 620</b><small>Participants</small></div></div>
+    <div class="row"><span class="badge p">Agenda</span><span class="badge s">Meeting</span><span class="badge d">Annulé</span></div>
+    <div class="bars"><i style="height:35%;background:var(--primary)"></i><i style="height:55%;background:var(--secondary)"></i><i style="height:80%;background:var(--primary)"></i><i style="height:45%;background:var(--danger)"></i><i style="height:65%;background:var(--secondary)"></i><i style="height:90%;background:var(--primary)"></i></div>
+    <div class="legend"><span><i style="background:var(--primary)"></i>Bleu ciel</span><span><i style="background:var(--secondary)"></i>Vert</span><span><i style="background:#FFFFFF;border:1px solid var(--border-strong)"></i>Blanc</span></div>
+    <div class="field"><span>Mot de passe</span><input type="password" value="••••••••"><div class="pwdbar"></div></div></div></div></div>
+    <div class="panel"><div class="screen model MRC light"><div class="hdr"><div class="brand"><span class="mark">MC</span>MonCandidat</div><div class="row"><span class="navlink on">Accueil</span><span class="navlink">Programme</span></div></div>
+    <div class="body"><div class="hero"><h2 class="h1">Ensemble, <span>pour Douala</span></h2><p class="p">Une campagne de proximité, un programme clair.</p></div>
+    <div class="row"><span class="btn p">Rejoindre</span><span class="btn s">Découvrir</span><span class="btn d">Urgent</span><span class="btn g">Contact</span></div>
+    <div class="stats"><div class="stat"><b>3 200</b><small>Bénévoles</small></div><div class="stat"><b>12 450</b><small>Visiteurs</small></div><div class="stat"><b>4 620</b><small>Participants</small></div></div>
+    <div class="row"><span class="badge p">Agenda</span><span class="badge s">Meeting</span><span class="badge d">Annulé</span></div>
+    <div class="bars"><i style="height:35%;background:var(--primary)"></i><i style="height:55%;background:var(--secondary)"></i><i style="height:80%;background:var(--primary)"></i><i style="height:45%;background:var(--danger)"></i><i style="height:65%;background:var(--secondary)"></i><i style="height:90%;background:var(--primary)"></i></div></div></div></div>
+  </div></div>
+
+</div></body></html>
